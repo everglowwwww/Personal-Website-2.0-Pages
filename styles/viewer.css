@@ -1,0 +1,78 @@
+/* 放大查看 */
+#viewer {
+  width: fit-content;
+  max-width: 96vw;
+  max-height: 96svh;
+  overscroll-behavior: contain;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  color: #fffdf5;
+}
+#viewer::backdrop {
+  background: #241e18b8;
+}
+#viewer .ticket {
+  width: min(83vw, 330px, calc(48svh - 50px));
+  margin: 4px auto;
+}
+#inspect nav {
+  display: flex;
+  justify-content: space-evenly;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 8px 0;
+}
+#inspect > a {
+  display: block;
+  text-align: center;
+  padding: 7px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#inspect:has(.zoom-photo) {
+  max-width: 94vw;
+  max-height: 80svh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+#viewer .zoom-photo {
+  display: block;
+  cursor: zoom-in;
+  padding: 0;
+}
+.zoom-photo img {
+  display: block;
+  max-width: 94vw;
+  max-height: 80svh;
+}
+#viewer .zoom-photo.full {
+  cursor: zoom-out;
+}
+.zoom-photo.full img {
+  max-width: none;
+  max-height: none;
+}
+.inspect-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 6px auto 0;
+  font-size: 15px;
+}
+#viewer .inspect-bar button {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 6px;
+}
+#viewer button:hover {
+  color: inherit;
+}
+#viewer #putBack {
+  border-bottom: 1px solid;
+  height: 34px;
+}
+#viewer .inspect-bar:has([hidden]) #number {
+  display: none;
+}

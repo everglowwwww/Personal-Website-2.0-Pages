@@ -1,0 +1,406 @@
+/* 从绕绳袋取出的履历表。夹子复用胶片的金属线，封套复用档案本的牛皮纸。 */
+.experience-view main {
+  justify-content: flex-start;
+  gap: clamp(44px, 6svh, 72px);
+  padding-bottom: 36px;
+}
+#internshipFile {
+  width: min(1020px, 93%);
+  position: relative;
+  transform-origin: 50% 40vh;
+}
+.record-overview {
+  position: relative;
+  padding: 17px 21px 22px;
+  border-radius: 5px 0 6px 6px;
+  background: url('../素材/网页图/01-档案本/02-牛皮纸底板.webp') 14% 50% / 315% 160% no-repeat #c89e73;
+  box-shadow: inset 0 1px 2px #fff8, 0 2px 1px #866747, 1px 4px 6px #41230230, 4px 16px 30px #49280114;
+}
+.record-overview::before {
+  content: 'FILE   /   01';
+  position: absolute;
+  right: 0;
+  bottom: 100%;
+  padding: 9px 34px 6px 42px;
+  font-size: 13px;
+  letter-spacing: .09em;
+  color: #fff5d7;
+  background: linear-gradient(#993f28e6, #863723f7), var(--grain) center/400px;
+  clip-path: polygon(0 100%, 13% 0, 100% 0, 100% 100%);
+  border-radius: 0 6px 0 0;
+}
+.record-sheet {
+  position: relative;
+  background: linear-gradient(105deg,#fffdf87a,#fffdf83b 68%,#d9cba922), var(--grain) center / 640px;
+  padding: 30px 5% 10px;
+  box-shadow: -2px 2px #ded6c6, -4px 4px #f4eddb, -5px 6px #cfc5b3, 1px 5px 10px #39200054;
+}
+.record-clip {
+  position: absolute;
+  width: 31px;
+  left: 5%;
+  top: -14px;
+  transform: rotate(-9deg);
+  filter: drop-shadow(2px 3px 2px #30170766);
+}
+.record-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 1% 18px 7%;
+}
+.record-heading small {
+  font-size: 12px;
+  color: #695d4f;
+  letter-spacing: .08em;
+}
+.record-heading h2 {
+  margin: 2px 0 0;
+  font: normal clamp(40px,5vw,58px)/1.1 Georgia, serif;
+  letter-spacing: -.045em;
+}
+.record-heading h2 span {
+  display: inline-block;
+  font: 600 21px 'Songti SC', serif;
+  letter-spacing: .12em;
+  margin-left: 9px;
+}
+.record-stamp {
+  color: #ad412a;
+  border: 2px solid;
+  outline: 1px solid;
+  outline-offset: -5px;
+  padding: 13px 16px 10px;
+  font-size: 14px;
+  line-height: 1.15;
+  text-align: center;
+  letter-spacing: .17em;
+  transform: rotate(7deg);
+  opacity: .88;
+  mix-blend-mode: multiply;
+  filter: url(#ink);
+}
+.record-stamp strong {
+  display: block;
+  font: 800 21px 'Songti SC', serif;
+  letter-spacing: .2em;
+}
+.record-sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  border-block: 3px double #655744;
+  text-align: left;
+}
+.record-sheet thead {
+  color: #334c47;
+  background: #7367460d;
+  font-size: 14px;
+}
+.record-sheet thead small {
+  margin-left: 4px;
+  font: 11px Elite, serif;
+  text-transform: uppercase;
+}
+.record-sheet th,
+.record-sheet td {
+  padding: 9px 12px;
+}
+.record-sheet th:first-child {
+  text-align: center;
+  width: 17%;
+  border-right: 1px solid #88745466;
+}
+.record-sheet tr > :nth-child(4) {
+  text-align: right;
+  white-space: nowrap;
+}
+.record-sheet tbody {
+  border-top: 1px solid #89735991;
+}
+.record-sheet tbody th {
+  font-weight: normal;
+  font-size: 14px;
+  line-height: 1.2;
+}
+.record-sheet tbody tr:first-child td {
+  font-size: clamp(14px,1.5vw,16px);
+  padding-top: 18px;
+  padding-bottom: 6px;
+  vertical-align: bottom;
+}
+.record-sheet tbody tr:first-child td:nth-child(2) {
+  width: 31%;
+  font-weight: bold;
+}
+.record-sheet tbody tr:last-child td {
+  padding-top: 0;
+  vertical-align: top;
+}
+.record-sheet p {
+  margin: 0;
+  padding-top: 7px;
+  border-top: 1px dashed #8a735452;
+  color: #5a4a39;
+  font: 15px/1.65 'Songti SC', Georgia, serif;
+}
+/* 纸签的齿边、褪色油墨、压痕和投影均为独立层，原标志保持透明。 */
+.company-label {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 82px;
+  height: 55px;
+  margin: 3px auto 6px;
+  transform: rotate(-4deg);
+  filter: drop-shadow(1px 2px 1px #49260144);
+}
+.company-label::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg,#fff7df66,#cdad6c22), var(--grain) center/260px;
+  --edge: radial-gradient(circle at center, #000 2.9px, transparent 3px);
+  mask:
+    linear-gradient(black 0 0) center / calc(100% - 6px) calc(100% - 6px) no-repeat,
+    var(--edge) top / 6px 6px round no-repeat,
+    var(--edge) bottom / 6px 6px round no-repeat,
+    var(--edge) left / 6px 6px no-repeat round,
+    var(--edge) right / 6px 6px no-repeat round;
+}
+.company-label::after {
+  content: '';
+  position: absolute;
+  inset: 5px;
+  border: 1px solid #8d673e77;
+  background: repeating-linear-gradient(0deg,#6a451114 0 1px,transparent 1px 2px);
+}
+.company-label img {
+  height: 39px;
+  filter: saturate(.77) sepia(.21) contrast(.94);
+  mix-blend-mode: multiply;
+}
+.company-label.hikvision img {
+  width: 65px;
+  height: auto;
+}
+.company-label.meituan img {
+  height: 31px;
+}
+.record-sheet tbody:nth-of-type(even) .company-label {
+  transform: rotate(3deg);
+}
+.record-sheet footer {
+  color: #786953;
+  font-size: 12px;
+  padding-block: 16px 8px;
+  text-align: right;
+}
+@media (max-width: 960px) {
+  .record-sheet { padding-inline: 3%; }
+  .record-heading { margin-left: 10%; }
+  .record-sheet th, .record-sheet td { padding-inline: 8px; }
+  .record-sheet thead small { display: block; margin: 2px 0 0; }
+}
+@media (max-width: 760px) {
+  .experience-view main { gap: 40px; }
+  #internshipFile { max-width: 580px; }
+  .record-overview { padding: 10px 9px 15px 12px; }
+  .record-overview::before { padding: 6px 17px 4px 28px; font-size: 11px; }
+  .record-clip { width: 20px; top: -9px; left: 4%; }
+  .record-heading { margin: 0 0 12px 10%; }
+  .record-heading small { font-size: clamp(8px,2.25vw,12px); }
+  .record-heading h2 { font-size: clamp(28px,7.9vw,42px); }
+  .record-heading h2 span { display: block; margin: 5px 0; font-size: 15px; }
+  .record-stamp { font-size: 9px; padding: 10px; }
+  .record-stamp strong { font-size: 13px; }
+  .record-sheet { padding-block: 14px 4px; }
+  .record-sheet thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
+  .record-sheet table,
+  .record-sheet tbody,
+  .record-sheet tr,
+  .record-sheet td { display: block; }
+  .record-sheet tbody { padding: 14px 3px; }
+  .record-sheet tbody:first-of-type { border-top: 0; }
+  .record-sheet tbody tr:first-child { display: grid; grid-template-columns: 32% 1fr; align-items: center; }
+  .record-sheet tbody th:first-child { grid-row: 1 / 4; width: auto; padding: 0; }
+  .record-sheet tbody tr:first-child td,
+  .record-sheet tbody tr:first-child td:nth-child(2) {
+    width: auto;
+    text-align: left;
+    padding: 2px 0 2px 5%;
+    font-size: 14px;
+  }
+  .record-sheet tbody tr:first-child td:nth-child(2) { font-size: 16px; }
+  .record-sheet tbody tr:last-child td { padding: 9px 0 0; }
+  .company-label { width: min(82px, 92%); }
+  .company-label.hikvision img { max-width: 80%; }
+  .record-sheet p { font-size: 14px; }
+  .record-sheet footer { display: none; }
+  .record-sheet { padding-bottom: 14px; }
+}
+@media (max-width: 370px) {
+  .record-sheet tbody tr:first-child td:nth-child(2) { font-size: 14px; }
+}
+
+/* 第三行与站点导航共用边框和定位，仅在实习页出现。 */
+.experience-view header:has(#historyBack) {
+  outline: 1px solid var(--line);
+  outline-offset: -1px;
+  position: sticky;
+  top: 0;
+}
+.experience-view header::before {
+  content: '';
+  position: absolute;
+  inset: 0 -100vw;
+  z-index: -1;
+  background: linear-gradient(#f6f3ebc9, #f6f3ebc9), var(--grain) center/760px;
+  pointer-events: none;
+}
+@media (min-width: 761px) {
+  .experience-view #historyBack {
+    left: calc(50% - 48.65vw);
+    top: 0;
+  }
+}
+.record-index {
+  display: grid;
+  grid-template-columns: .75fr 1fr 1.2fr .9fr 1.35fr;
+}
+.record-index button {
+  padding: 6px 0 3px;
+  font-size: 14px;
+  min-height: 30px;
+  white-space: nowrap;
+}
+.record-index button + button { border-left: 1px solid var(--line); }
+.record-index button:hover { color: var(--accent); }
+.record-index button[aria-current] {
+  background: var(--accent);
+  color: var(--stock);
+}
+.record-index button:focus-visible { outline-offset: -4px; outline-color: currentColor; }
+.record-pages {
+  position: relative;
+  display: grid;
+  gap: 110px;
+  margin: 80px 1.5% 0;
+}
+.work-record {
+  --pencil: #8f442e;
+  --lift: 0;
+  position: relative;
+  background: linear-gradient(106deg,#fffdf68c,#fff9e632), var(--grain) center/650px;
+  padding: 30px 6% 21px 8%;
+  box-shadow: 0 1px 2px #48280642, 3px 4px #efe6d4, 4px 5px #cdbd9e, 6px 8px #ebdfc6, 4px 13px 21px #48280626;
+  outline: none;
+}
+.work-record:nth-child(even) { --pencil: #275c51; }
+.work-record::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  inset-block: 0;
+  width: 5%;
+  background: radial-gradient(circle, #c5b8a7 5px, #836844 6px, #fffef1 7px, transparent 8px) center/100% 33.333%;
+  border-right: 3px double #a4493535;
+}
+.record-meta, .work-record footer { display: flex; align-items: center; gap: 18px; }
+.record-meta { border-bottom: 3px double #75654d99; padding-bottom: 16px; }
+.record-meta .company-label { margin: 0; flex-shrink: 0; }
+.record-meta strong { font-size: 18px; }
+.record-meta small { display: block; margin-top: 5px; color: #6a5845; font-size: 14px; }
+.draft-mark {
+  margin-left: auto;
+  padding: 5px 10px;
+  color: #9a3c25;
+  border: 3px double;
+  transform: rotate(4deg);
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: .08em;
+  white-space: nowrap;
+  filter: url(#ink);
+}
+.work-record h3 {
+  margin: 28px 0;
+  font: 700 clamp(25px, 3.1vw, 38px)/1.4 'Songti SC', serif;
+  text-wrap: balance;
+}
+.record-body { display: grid; grid-template-columns: 61% 30%; justify-content: space-between; }
+.record-body section + section { margin-top: 21px; }
+.record-body h4 { margin: 0 0 6px; font-size: 18px; }
+.record-body h4 span { margin-right: 12px; font-weight: normal; color: var(--pencil); }
+.record-body p { text-wrap: pretty; font: 16px/1.95 'Songti SC',serif; margin: 0; color: #493b2f; }
+.record-body figure {
+  position: relative;
+  padding: 20px 10px 12px;
+  margin: 0;
+  color: #23483e;
+  background:
+    linear-gradient(#4774641c 1px,transparent 1px) 0 0/12px 12px,
+    linear-gradient(90deg,#4774641c 1px,transparent 1px) 0 0/12px 12px,
+    linear-gradient(#f4f6e280,#f2f4df80), var(--grain) center/360px;
+  transform: rotate(3deg);
+  box-shadow: 0 1px 2px #40240040, 2px 6px 10px #43290524;
+}
+.record-body figure::before {
+  content: '';
+  position: absolute;
+  top: -11px;
+  left: 29%;
+  width: 42%;
+  height: 26px;
+  background: repeating-linear-gradient(90deg,#d6bc815e 0 1px,#ecd49e66 1px 3px);
+  border-block: 1px solid #c09f5829;
+  transform: rotate(-7deg);
+  box-shadow: 0 1px 1px #835b191a;
+}
+.record-body svg { width: 100%; stroke: currentColor; fill: none; stroke-width: 1.7; stroke-linejoin: round; }
+.record-body svg text { font: 600 14px 'Songti SC',serif; fill: currentColor; stroke: none; }
+.record-body figcaption { font-size: 13px; text-align: center; }
+.record-body aside p {
+  margin: 32px 5% 0;
+  color: var(--pencil);
+  font: 17px/1.8 'Kaiti SC','STKaiti','KaiTi',serif;
+  background: repeating-linear-gradient(transparent 0 calc(1.8em - 1px),#825f3340 calc(1.8em - 1px) 1.8em);
+}
+.work-record footer {
+  justify-content: space-between;
+  margin-top: 28px;
+  padding-top: 14px;
+  font-size: 12px;
+  color: #706351;
+  border-top: 1px dashed #73614785;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .record-index button { transition: color .18s, background-color .18s; }
+  .work-record { translate: 0 calc(24px * var(--lift)); }
+  .record-body figure { translate: 0 calc(24px * var(--sketch-lift, 0)); rotate: calc(-6deg * var(--sketch-lift, 0)); }
+  .work-record:nth-child(even) figure { transform: rotate(-2deg); }
+}
+@media (max-width: 760px) {
+  .record-index button { padding: 4px 0 2px; min-height: 44px; font-size: 12px; }
+  .record-index button span { display: block; font-size: clamp(10px, 3vw, 13px); }
+  .record-pages { margin-top: 60px; gap: 80px; }
+  .work-record { padding: 20px 6% 16px 8%; }
+  .work-record::before {
+    width: 4%;
+    background-position: center top;
+    background-size: 100% 25%;
+    background-image: radial-gradient(circle, #c5b8a7 2px, #836844 3px, #fffef1 4px, transparent 5px);
+  }
+  .record-meta { display: grid; grid-template-columns: auto 1fr; gap: 10px; }
+  .record-meta strong { font-size: 15px; }
+  .record-meta small { font-size: 12px; text-wrap: balance; }
+  .record-meta small span { display: block; white-space: nowrap; }
+  .record-meta .company-label { width: 66px; height: 49px; }
+  .draft-mark { grid-column: 1 / -1; margin: 0; justify-self: start; font-size: 12px; transform: rotate(-2deg); padding: 2px 6px; }
+  .work-record h3 { font-size: clamp(21px,5.7vw,28px); margin: 20px 0; }
+  .record-body { display: block; }
+  .record-body h4 { font-size: 16px; }
+  .record-body p { font-size: 15px; }
+  .record-body aside { max-width: 270px; margin: 40px auto 0; }
+  .record-body aside p { margin-top: 32px; font-size: 16px; }
+  .work-record footer { font-size: 11px; }
+}

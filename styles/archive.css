@@ -1,0 +1,1389 @@
+.stage {
+  width: min(92vw, calc((91svh - 122px) * 1.728), 1480px);
+  min-width: min(680px, 92vw);
+}
+.book {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 1.728;
+  color: #423422;
+  perspective: max(5800px, 1150svh);
+  isolation: isolate;
+}
+.book > *,
+.face > *,
+.rear > * {
+  position: absolute;
+}
+.face,
+.rear {
+  inset: 0;
+}
+.face {
+  z-index: 2;
+  transform-origin: center;
+  pointer-events: none;
+}
+.face a,
+.face .bio {
+  pointer-events: auto;
+}
+.rear {
+  pointer-events: none;
+}
+.rear a {
+  pointer-events: auto;
+}
+.book.busy,
+.book.busy * {
+  pointer-events: none;
+}
+.book a {
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition:
+    transform 0.32s cubic-bezier(0.18, 0.68, 0.22, 1),
+    rotate 0.32s;
+}
+.book img {
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.ring {
+  pointer-events: none;
+  z-index: 6;
+}
+.line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.plate {
+  position: absolute;
+  inset: 0;
+  background: url(../素材/网页图/01-档案本/02-牛皮纸底板.webp) center/114.286% 131.62%;
+  border-radius: 1.4cqw;
+  box-shadow:
+    1px 2px 2px #36210637,
+    3px 10px 18px #5c401e15;
+}
+.paper {
+  background:
+    linear-gradient(90deg, #fffcf3a6 85%, #c7b59642),
+    var(--grain) center/610px;
+  box-shadow:
+    -1px 1px 1px #59483038,
+    -3px 3px #e9e4d8,
+    -4px 4px 5px #36261555;
+}
+.sheet {
+  inset: 3.25% 51% 3.6% 2%;
+  background-color: #f9f6ef;
+}
+.line {
+  font:
+    1.13cqw Elite,
+    monospace;
+  border-bottom: 1px solid #5f524795;
+  padding-bottom: 0.55cqw;
+}
+.sheet .line {
+  margin: 2.6cqw 3.8cqw 0 2.6cqw;
+}
+.sheet small {
+  position: absolute;
+  left: 2.6cqw;
+  bottom: 2.1cqw;
+  font-size: 1cqw;
+}
+.obj img {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0.08cqw 0.16cqw 0.12cqw #391a003b) drop-shadow(0.4cqw 0.74cqw 0.58cqw #452c1633);
+}
+.ink {
+  font:
+    2.38cqw/1.1 Elite,
+    monospace;
+}
+.ink span {
+  display: block;
+  font:
+    600 1.4cqw/1.35 'Songti SC',
+    serif;
+  letter-spacing: 0.13em;
+  margin-top: 0.55cqw;
+}
+.fold .ink {
+  position: absolute;
+  left: 13%;
+  bottom: 19%;
+  font-size: 1.67cqw;
+  color: #422614;
+}
+/* 底板可见区从 (96,123) 开始，尺寸 1344 × 778。环扣只在纸边前方显露。 */
+.book .ring {
+  left: calc(100% * 654 / 1344);
+  width: calc(100% * 63 / 1344);
+  height: calc(100% * 30 / 778);
+  top: calc(100% * var(--offset) / 778);
+  mask-image: linear-gradient(to right, transparent 46%, #000 55%);
+}
+.portrait {
+  left: 78.9%;
+  top: 1.45%;
+  width: 21%;
+  height: 45.6%;
+  rotate: 4deg;
+  filter: drop-shadow(0.1cqw 0.2cqw 0.1cqw #42251040) drop-shadow(0.28cqw 0.48cqw 0.56cqw #4e372338);
+}
+.portrait div,
+.profile-card .stack {
+  position: absolute;
+  inset: 0;
+  background: url(../素材/网页图/01-档案本/07-回形针照片卡.webp) center/100% 100%;
+  clip-path: url(#edge);
+}
+/* 只虚化照片原有的小字，新署名独立排印。 */
+:is(.portrait div, .profile-card .stack):before {
+  content: '';
+  position: absolute;
+  inset: 51% 47% 43.5% 36.4%;
+  background: #5552;
+  -webkit-backdrop-filter: blur(0.26cqw);
+  backdrop-filter: blur(0.26cqw);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :is(.portrait div, .profile-card .stack):before {
+    background: linear-gradient(90deg, #999, #bbb, #676767);
+  }
+}
+:is(.portrait, .profile-card) .credit {
+  position: absolute;
+  left: 37%;
+  top: 51.4%;
+  width: 15%;
+  height: 4.9%;
+  display: grid;
+  place-items: center;
+  color: #fffef3;
+  text-shadow: 0 0 0.15cqw #111;
+  font:
+    0.4cqw/1.1 'Courier New',
+    monospace;
+  white-space: nowrap;
+  rotate: 2deg;
+  letter-spacing: 0.01em;
+}
+.id {
+  position: absolute;
+  top: 74%;
+  left: 18.4%;
+  width: 61%;
+  padding: 3.4% 3%;
+  background:
+    linear-gradient(#e7e7dfe0, #e5e4dce0),
+    var(--grain) center/60cqw;
+  rotate: 2deg;
+  color: #302d28;
+  font:
+    1.22cqw Elite,
+    monospace;
+  box-shadow: 0.03cqw 0.03cqw 0.08cqw #56433034;
+}
+.id b {
+  display: block;
+  font:
+    600 1cqw 'Songti SC',
+    serif;
+  margin-top: 0.15cqw;
+}
+/* 右页档案表 · 坐标相对于整张白纸 */
+.bio {
+  inset: 3.25% 2.1% 3.6% 51.3%;
+  background:
+    linear-gradient(90deg, #b397701c, #fffdf878 7%, #fffdf572),
+    #fffdf7 var(--grain) center/59cqw;
+  background-blend-mode: normal, multiply;
+  box-shadow: 0.08cqw 0.18cqw 0.25cqw #3620084a;
+  color: #51483d;
+  font:
+    1.23cqw/1.4 'Courier New',
+    'Songti SC',
+    serif;
+  --rule: 1px solid #60554269;
+}
+.bio big {
+  position: absolute;
+  top: 3.9%;
+  left: 6.8%;
+  font:
+    3.38cqw/1.15 'Courier New',
+    monospace;
+  letter-spacing: 0.025em;
+  color: #332c25;
+}
+.bio .subtitle {
+  position: absolute;
+  left: 7%;
+  top: 11.9%;
+  font:
+    1.1cqw/1.35 Georgia,
+    'Songti SC',
+    serif;
+}
+.data {
+  position: absolute;
+  inset: 17.2% 6.4% 7.8%;
+  border: var(--rule);
+  display: grid;
+  grid-template-rows: 8% 17% 24% 26% 25%;
+  font-size: 1.1cqw;
+  line-height: 1.38;
+}
+.data > div {
+  padding: 0 0.98cqw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.data > div + div {
+  border-top: var(--rule);
+}
+.data .record {
+  font-size: 1.24cqw;
+}
+.data .identity {
+  display: grid;
+  grid-template-columns: 12cqw 1fr;
+  padding: 0;
+}
+.identity > div {
+  padding: 0.75cqw 0.98cqw;
+}
+.identity > div + div {
+  border-left: var(--rule);
+}
+.data small {
+  display: block;
+  font:
+    normal 0.87cqw/1.25 'Courier New',
+    monospace;
+  color: #776959;
+  margin-bottom: 0.25cqw;
+}
+.data .role,
+.data .focus > div,
+.data .education > div,
+.internships > div {
+  white-space: nowrap;
+}
+.focus > div,
+.education > div,
+.internships > div,
+.honors {
+  display: grid;
+  align-items: baseline;
+}
+.data :is(.education, .internships) > div,
+.data .honors {
+  line-height: 1.84;
+  grid-template-columns: 10.3cqw 1fr auto;
+}
+.data .focus > div {
+  grid-template-columns: 12cqw 1fr;
+  line-height: 1.72;
+}
+.data .focus span {
+  font-size: 1.04cqw;
+}
+.data .internships > div {
+  line-height: 2.18;
+}
+.data b {
+  font-weight: 600;
+}
+.data :is(.education, .internships) > div span:last-child {
+  font-size: 1.04cqw;
+  color: #665644;
+}
+.honors {
+  margin: 0;
+  color: #765643;
+}
+.data .honors {
+  margin-top: 0.35cqw;
+  padding-top: 0.34cqw;
+  border-top: 1px dotted #78624d70;
+  font-size: 1cqw;
+}
+.honors strong {
+  font:
+    600 1.08em 'Courier New',
+    monospace;
+  color: #923e2a;
+}
+.bio aside {
+  position: absolute;
+  left: 6.4%;
+  bottom: 3.2%;
+  font-size: 0.94cqw;
+  color: #807566;
+}
+.fold {
+  position: absolute;
+  left: 22.9%;
+  width: 22.4%;
+  top: 65%;
+  rotate: -4deg;
+}
+.film {
+  left: 55.2%;
+  top: 24%;
+  width: 40%;
+  rotate: -5deg;
+}
+.contact {
+  right: 7%;
+  bottom: 12%;
+  rotate: 4deg;
+  width: 25.5%;
+}
+.edition {
+  top: 15%;
+  left: 7.8%;
+  width: 30%;
+  height: 45.5%;
+  rotate: -4deg;
+  background: #173531;
+  box-shadow:
+    0.08cqw 0.08cqw #152927,
+    0.14cqw 0.23cqw #e8e2cc,
+    0.19cqw 0.28cqw #aa9f8f,
+    0.27cqw 0.38cqw #f5eddb,
+    0.32cqw 0.42cqw #5c5142,
+    0.37cqw 0.52cqw #193632,
+    0.4cqw 0.66cqw 0.6cqw #29190755,
+    0.7cqw 1.1cqw 1.25cqw #28160628;
+  border-radius: 0.27cqw 0.12cqw 0.12cqw 0.27cqw;
+  color: #faf0d5;
+}
+.cloth:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, #fdf0c008 0 0.075cqw, #0002 0.075cqw 0.15cqw),
+    repeating-linear-gradient(90deg, #0001 0 0.07cqw, transparent 0.07cqw 0.14cqw);
+  mix-blend-mode: soft-light;
+}
+.cloth:after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 1.75cqw;
+  background: linear-gradient(
+    90deg,
+    #0006,
+    #fff2 10%,
+    #13271d33 25%,
+    transparent 68%,
+    #071a16aa 83%,
+    #ffffff29 89%,
+    transparent
+  );
+}
+.edition .meta {
+  position: absolute;
+  left: 9%;
+  top: 7%;
+  width: 84%;
+  display: flex;
+  justify-content: space-between;
+  font: 0.86cqw Elite;
+}
+.edition .title {
+  position: absolute;
+  left: 8.7%;
+  top: 15%;
+  font: normal 4.55cqw/1 Georgia;
+  letter-spacing: -0.25cqw;
+}
+.edition .title span {
+  font:
+    1.3cqw 'Songti SC',
+    serif;
+  letter-spacing: 0.25cqw;
+  display: block;
+  margin-top: 0.62cqw;
+}
+.print {
+  display: flex;
+  position: absolute;
+  bottom: 8%;
+  left: 9%;
+  width: 84%;
+  height: 43%;
+  overflow: hidden;
+  border-block: 1px solid #e1d4b499;
+  align-items: center;
+}
+.print i {
+  display: block;
+  width: 25%;
+  height: 92%;
+  border-radius: 0 100% 100% 0/0 50% 50% 0;
+  background: #ebdcbc var(--grain) center/37cqw;
+  background-blend-mode: multiply;
+}
+.print i:nth-child(2) {
+  background-color: #be5237;
+}
+.print i:nth-child(3) {
+  background-color: #dfa449;
+}
+.print i:nth-child(4) {
+  background-color: #a3ada0;
+}
+
+/* 翻阅与栏目入口 */
+.pager {
+  display: flex;
+  align-items: center;
+  gap: clamp(18px, 3vw, 48px);
+  font-size: 14px;
+}
+.pager button,
+dialog button {
+  min-height: 44px;
+  padding: 0 9px;
+}
+.pager button:disabled {
+  opacity: 0.36;
+  cursor: default;
+}
+.pager span {
+  padding-top: 4px;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .book a:not(.fold):hover {
+    transform: translateY(-0.5cqw) scale(1.025);
+  }
+  .portrait:hover,
+  .contact:hover {
+    rotate: 1deg;
+  }
+  .film:hover {
+    rotate: -2deg;
+  }
+}
+.stage {
+  touch-action: pan-y pinch-zoom;
+}
+.book a:active {
+  transform: scale(0.99);
+}
+dialog {
+  border: 0;
+  width: min(88vw, 520px);
+  padding: clamp(22px, 4vw, 44px);
+  color: var(--ink);
+  background:
+    linear-gradient(#fffdf580, #fffdf580),
+    var(--grain) center/680px;
+  box-shadow:
+    -3px 4px #e0d9ca,
+    -6px 8px #f8f5ef,
+    0 20px 60px #24180352;
+}
+dialog::backdrop {
+  background: #2b1e12a1;
+}
+.dhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.dhead button {
+  margin-right: -9px;
+}
+#approach h3 {
+  font:
+    600 17px 'Songti SC',
+    serif;
+}
+dialog h2 {
+  margin: 36px 0 4px;
+  font:
+    clamp(32px, 6vw, 52px) / 1.15 Georgia,
+    serif;
+}
+#chinese {
+  font-size: 19px;
+  letter-spacing: 0.1em;
+}
+dialog p {
+  line-height: 2;
+  color: #625446;
+  margin: 28px 0;
+  padding: 16px 0 24px;
+  border-block: 1px solid #73614b55;
+}
+#return {
+  color: var(--accent);
+  margin-left: -9px;
+}
+@media (max-width: 760px) {
+  main {
+    gap: clamp(8px, calc(25svh - 30.6vw - 39px), 24px);
+    justify-content: center;
+  }
+  header {
+    width: min(94vw, 480px);
+  }
+  header nav a,
+  .brand {
+    min-height: 40px;
+  }
+  .stage {
+    position: relative;
+    overflow: hidden;
+    width: min(94vw, 480px);
+    aspect-ratio: 0.77;
+    min-width: 0;
+    border-radius: 3px 12px 12px 3px;
+    box-shadow: 1px 3px 12px #432a152b;
+  }
+  .book {
+    position: absolute;
+    right: 0;
+    width: 193%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .inside {
+    display: none;
+  }
+  .bio .subtitle {
+    font-size: 1.34cqw;
+  }
+  .data {
+    font-size: 1.32cqw;
+  }
+  .data small {
+    font-size: 1.1cqw;
+  }
+  .data .identity {
+    grid-template-columns: 11.9cqw 1fr;
+  }
+  .data .identity > div {
+    padding: 0.88cqw 0.68cqw;
+    font-size: 1.19cqw;
+  }
+  .portrait {
+    width: 19.5%;
+    height: 42.3%;
+    left: 80.4%;
+  }
+  .data :is(.education, .internships) > div,
+  .data .honors {
+    grid-template-columns: 9.8cqw 1fr auto;
+  }
+  .data .focus > div {
+    grid-template-columns: 12.8cqw 1fr;
+    font-size: 1.17cqw;
+    line-height: 1.8;
+  }
+  .data .focus span,
+  .data :is(.education, .internships) > div span:last-child,
+  .data .honors {
+    font-size: 1.12cqw;
+  }
+  .data .internships > div {
+    line-height: 2.04;
+  }
+  .bio aside {
+    font-size: 1.04cqw;
+  }
+  .id {
+    font-size: 1.58cqw;
+  }
+  .id b {
+    font-size: 1.34cqw;
+  }
+  .fold {
+    top: 69.3%;
+    left: 75.6%;
+    width: 21.8%;
+  }
+  .fold .ink {
+    font-size: 1.96cqw;
+  }
+  .ink span {
+    font-size: 1.74cqw;
+  }
+  .sheet {
+    inset: 3.25% 2.1% 3.6% 51.3%;
+  }
+  .sheet .line {
+    font-size: 1.45cqw;
+    margin: 2.5cqw 2.6cqw 0;
+  }
+  .sheet small {
+    font-size: 1.28cqw;
+  }
+  .edition {
+    left: 54.6%;
+    top: 14%;
+    width: 19.9%;
+    height: 28%;
+  }
+  .edition .meta {
+    font-size: 0.9cqw;
+  }
+  .edition .title {
+    font-size: 3.66cqw;
+    top: 17%;
+  }
+  .edition .title span {
+    font-size: 1.46cqw;
+  }
+  .rear {
+    z-index: 3;
+  }
+  .film {
+    left: 56.9%;
+    width: 35%;
+    top: 53%;
+  }
+  .contact {
+    right: 7.8%;
+    bottom: 8%;
+    width: 25%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book a {
+    transition: none;
+  }
+  .book a:hover {
+    transform: none;
+  }
+}
+/* 封面、封底与活动内封 */
+[hidden] {
+  display: none !important;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 1.728;
+}
+body {
+  overflow-x: clip;
+}
+.plate {
+  inset: 0;
+}
+.book .binding {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform-origin: center;
+}
+.jacket {
+  width: 50%;
+  height: 100%;
+  z-index: 10;
+  top: 0;
+  display: block;
+  text-align: left;
+  color: #423226;
+  box-shadow:
+    0 0.2cqw 0.14cqw #482d1440,
+    0 0.7cqw 1.6cqw #4c310f2e,
+    inset 0.05cqw 0.08cqw 0.25cqw #fff8,
+    inset 0 -0.16cqw 0.25cqw #4a300b55;
+  background: #c99e73 url('../素材/网页图/01-档案本/03-封面正面.webp') center/100% 100%;
+}
+.jacket:before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 7%;
+  background: linear-gradient(
+    90deg,
+    #693b0d33,
+    #fff1 25%,
+    #5a370800 75%,
+    #78410c50 86%,
+    #ffe2af66 91%,
+    transparent 100%
+  );
+}
+.cover {
+  left: 50%;
+  transform-origin: left;
+  border-radius: 0.4cqw 1.35cqw 1.35cqw 0.4cqw;
+}
+.back {
+  left: 0;
+  transform-origin: right;
+  border-radius: 1.35cqw 0.4cqw 0.4cqw 1.35cqw;
+  background-size: 100% 166%;
+  background-position: center bottom;
+}
+.back:before {
+  right: 0;
+  left: auto;
+  scale: -1 1;
+}
+.back i {
+  position: absolute;
+  right: 2.4%;
+  top: 9%;
+  width: 1.35cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 24%, #fff8ed, #c4b5a2 40%, #675948 77%, #e2d1b5);
+  box-shadow: 0.08cqw 0.15cqw 0.18cqw #60351088;
+}
+.back i + i {
+  top: 89%;
+}
+.imprint {
+  position: absolute;
+  bottom: 7%;
+  left: 10%;
+  right: 10%;
+  font:
+    1.1cqw Elite,
+    serif;
+  display: flex;
+  justify-content: space-between;
+  opacity: 0.8;
+}
+.stamp {
+  position: absolute;
+  left: 50%;
+  top: 47%;
+  width: 41%;
+  text-align: center;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  color: #923519;
+  border: 0.18cqw solid;
+  padding: 1cqw 0.8cqw 0.5cqw;
+  outline: 0.09cqw solid;
+  outline-offset: 0.23cqw;
+  font:
+    1.25cqw Elite,
+    serif;
+  mix-blend-mode: multiply;
+  opacity: 0.8;
+}
+.stamp b {
+  display: block;
+  padding: 0.66cqw 0 0;
+  margin: 0.4cqw 0 0.9cqw;
+  font:
+    4.45cqw/1.05 Elite,
+    serif;
+  border-block: 0.12cqw solid;
+}
+.bcode {
+  position: absolute;
+  left: 10%;
+  bottom: 12%;
+  width: 21%;
+  height: 4.7%;
+  background: repeating-linear-gradient(
+    90deg,
+    #48351f 0 0.09cqw,
+    transparent 0.09cqw 0.24cqw,
+    #48351f 0.24cqw 0.53cqw,
+    transparent 0.53cqw 0.63cqw,
+    #48351f 0.63cqw 0.74cqw,
+    transparent 0.74cqw 0.98cqw,
+    #48351f 0.98cqw 1.13cqw,
+    transparent 1.13cqw 1.2cqw
+  );
+  opacity: 0.75;
+}
+.pager button {
+  min-width: 104px;
+}
+.pager span {
+  min-width: 65px;
+  text-align: center;
+}
+/* 联系页的导航尺寸。 */
+body.contact-view {
+  background:
+    linear-gradient(#f4f1e9ce, #f4f1e9ce),
+    var(--grain) center/793px 496px;
+}
+.contact-view main {
+  justify-content: flex-start;
+  gap: clamp(24px, 4svh, 47px);
+  padding-top: 3.2svh;
+}
+.contact-view header {
+  font-size: clamp(13px, 1.8svh, 15px);
+}
+.contact-view header :is(.brand, nav a) {
+  min-height: 24px;
+  padding: 5px 9px 3px;
+  line-height: 1.23;
+}
+.contact-view #historyBack {
+  top: 3.2svh;
+  min-height: 26px;
+}
+@media (max-width: 760px) {
+  .contact-view header {
+    font-size: 12.5px;
+  }
+  .contact-view main {
+    gap: calc(36px + 4svh);
+  }
+  .contact-view main header:has(#historyBack) {
+    width: min(calc(100vw - 40px), 480px);
+    margin: 0;
+  }
+  .contact-view main header #historyBack {
+    left: -6px;
+    right: auto;
+    top: 100%;
+    min-height: 40px;
+    text-align: left;
+  }
+  .contact-view .brand span {
+    max-width: 61%;
+  }
+}
+@media (max-width: 760px) {
+  .jacket {
+    left: auto;
+    right: 0;
+    width: 51.8%;
+    transform-origin: left;
+  }
+
+  .imprint {
+    font-size: 1.45cqw;
+  }
+  .pager {
+    gap: 8px;
+  }
+  .pager button {
+    min-width: 94px;
+  }
+}
+
+main {
+  position: relative;
+  overflow: clip;
+}
+@media (max-width: 760px) {
+  .stage {
+    aspect-ratio: 0.77;
+  }
+}
+/* 纸签从胶片背面露出，回形针只搭在上方齿孔带上。 */
+.film img {
+  position: relative;
+}
+.caption {
+  position: absolute;
+  left: 7%;
+  bottom: 81%;
+  width: 54%;
+  height: 43%;
+  background: #f4e9cd var(--grain) center/43cqw;
+  background-blend-mode: multiply;
+  rotate: 1.35deg;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 0 0.75cqw 0.48cqw 2.9cqw;
+  white-space: nowrap;
+  color: #3b2b1d;
+  font:
+    1.75cqw/1 Elite,
+    monospace;
+  box-shadow:
+    inset 0 0.08cqw #fff9,
+    0.08cqw 0.14cqw 0.16cqw #51321150,
+    0.2cqw 0.54cqw 0.73cqw #49392424;
+}
+.caption:after {
+  content: '';
+  position: absolute;
+  inset: auto 5% 19% 15%;
+  border-bottom: 1px solid #9b473866;
+}
+.caption span {
+  font:
+    600 1.36cqw/1 'Songti SC',
+    serif;
+  letter-spacing: 0.08em;
+}
+.clip {
+  position: absolute;
+  width: 6.9%;
+  left: 8.3%;
+  bottom: 81.5%;
+  rotate: 12deg;
+  filter: drop-shadow(0.1cqw 0.13cqw 0.1cqw #240e0966);
+}
+.cassette {
+  width: 23.2%;
+  top: 66.5%;
+  left: 19.1%;
+  rotate: 5deg;
+  filter: drop-shadow(0.09cqw 0.15cqw 0.15cqw #26120270) drop-shadow(0.4cqw 0.65cqw 0.62cqw #39281242);
+}
+.cassette svg,
+.postage svg,
+.checkmark svg {
+  width: 100%;
+  display: block;
+}
+.cassette:after,
+.stamp-paper:after {
+  content: '';
+  position: absolute;
+  inset: 1%;
+  background: var(--grain) center/32cqw;
+  mix-blend-mode: multiply;
+  opacity: 0.51;
+  border-radius: 0.6cqw;
+}
+.spool {
+  transform-origin: 0 0;
+  transition: transform 1.1s ease-out;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .cassette:hover .spool {
+    transform: rotate(190deg);
+  }
+}
+.checkmark {
+  position: absolute;
+  left: 6.25%;
+  bottom: 15.5%;
+  width: 11.3%;
+  color: #bc3825;
+  rotate: -13deg;
+  mix-blend-mode: multiply;
+}
+.checkmark svg {
+  opacity: 0.88;
+}
+.postage {
+  left: 55.3%;
+  top: 65.3%;
+  width: 8.3%;
+  rotate: -12deg;
+}
+.stamp-paper {
+  display: block;
+  position: relative;
+  pointer-events: none;
+  filter: drop-shadow(0.1cqw 0.16cqw 0.12cqw #34200b61) drop-shadow(0.22cqw 0.38cqw 0.44cqw #59300724);
+}
+.postage svg {
+  background: #f4e9cd;
+}
+.postage {
+  --teeth: radial-gradient(circle closest-side, #000 98%, transparent);
+}
+.postage svg {
+  mask:
+    var(--teeth) 0 0/10% 8.333% repeat-x,
+    var(--teeth) 0 100%/10% 8.333% repeat-x,
+    var(--teeth) 0 0/10% 8.333% repeat-y,
+    var(--teeth) 100% 0/10% 8.333% repeat-y,
+    linear-gradient(#000 0 0) center/92% 94% no-repeat;
+}
+.stamp-paper:after {
+  inset: 4%;
+}
+@media (max-width: 760px) {
+  .cassette {
+    width: 18.4%;
+    top: 23.5%;
+    left: 76.7%;
+  }
+  .film {
+    top: 53.1%;
+  }
+  .caption {
+    width: 65%;
+    height: 49%;
+    font-size: 2cqw;
+  }
+  .caption span {
+    font-size: 1.56cqw;
+  }
+  .clip {
+    width: 7.8%;
+  }
+  .checkmark {
+    width: 9.2%;
+    left: 80%;
+    bottom: auto;
+    top: 11.4%;
+  }
+  .postage {
+    left: 56.5%;
+    top: 74.4%;
+    width: 8.3%;
+  }
+}
+/* 两面的物件可以越过书脊。翻页时恢复纸张自己的层级。 */
+.book:not(.busy) :is(.rear, .face) {
+  z-index: auto;
+}
+.book :is(a, .postage, .checkmark) {
+  pointer-events: auto;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  z-index: 4;
+  translate: var(--dx, 0) var(--dy, 0);
+}
+.postage,
+.checkmark {
+  cursor: grab;
+}
+.postage svg,
+.checkmark svg {
+  pointer-events: none;
+}
+.book :is(a, .postage, .checkmark).held {
+  cursor: grabbing;
+  transition: none;
+  transform: none;
+  filter: drop-shadow(0.25cqw 0.65cqw 0.5cqw #3f281641);
+}
+.book .held * {
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .book .over-spine {
+    transition:
+      opacity 0.16s,
+      transform 0.32s,
+      rotate 0.32s;
+  }
+}
+
+/* 封皮、内封和表格的字都用 HTML 排版。封皮取无字的牛皮纸区域。 */
+.cover {
+  background-size: 100% 166%;
+  background-position: center bottom;
+  border-radius: 0.18cqw 0.48cqw 0.48cqw 0.18cqw;
+}
+.cover:before {
+  opacity: 0.32;
+}
+.cover:after {
+  content: '';
+  position: absolute;
+  left: 66%;
+  top: -1.8%;
+  width: 6.3%;
+  height: 5%;
+  border: 0.32cqw solid #968f76;
+  border-radius: 50%;
+  box-shadow:
+    inset 0.1cqw 0.12cqw 0.09cqw #36291b9c,
+    0.06cqw -0.08cqw #fff9,
+    0.05cqw 0.04cqw 0.15cqw #61452582;
+  clip-path: inset(-12% -10% 70% -10%);
+  pointer-events: none;
+}
+
+.from {
+  position: absolute;
+  top: 25.8%;
+  width: 100%;
+  text-align: center;
+  font:
+    1.37cqw/1.08 Elite,
+    serif;
+  color: #4b321e;
+}
+.label {
+  position: absolute;
+  left: 20%;
+  top: 46.5%;
+  width: 60%;
+  height: 45%;
+  padding: 3.8% 4.5%;
+  rotate: -2deg;
+  background: #eee7d6 var(--grain) center/56cqw;
+  background-blend-mode: multiply;
+  box-shadow:
+    0.1cqw 0.22cqw 0.3cqw #4e331538,
+    inset 0 1px #fff4;
+  font:
+    1.35cqw/1.25 'Songti SC',
+    'STSong',
+    serif;
+  color: #473829;
+  display: grid;
+  grid-template-rows: 30% 19% 25.5% 25.5%;
+}
+.cover-name,
+.inside h2 {
+  font:
+    900 5.65cqw/1.15 Archive,
+    'Songti TC',
+    'PMingLiU',
+    serif;
+  filter: url(#ink);
+  -webkit-text-stroke: 0.033cqw currentColor;
+  transform: scaleX(0.76);
+  transform-origin: left center;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  mix-blend-mode: multiply;
+  color: #523c29;
+  text-shadow: 0.022cqw 0.032cqw 0.056cqw #44230b85;
+}
+.cover-name {
+  align-self: end;
+  transform: scaleX(0.85);
+  letter-spacing: 0.085em;
+}
+.cover-en {
+  font:
+    1.38cqw/1.25 'Courier New',
+    monospace;
+  align-self: center;
+}
+.label-row {
+  border-top: 1px solid #59442d8c;
+  display: grid;
+  grid-template-columns: 42% 58%;
+  align-items: center;
+}
+.label-row:last-child {
+  border-bottom: 1px solid #59442d8c;
+}
+.label-row small {
+  display: block;
+  font:
+    1.12cqw 'Courier New',
+    monospace;
+}
+.label-row i {
+  font:
+    italic 2.52cqw/1 'Snell Roundhand',
+    'Brush Script MT',
+    cursive;
+  display: inline-block;
+  rotate: -6deg;
+  color: #3f5268;
+  vertical-align: middle;
+}
+/* 牛皮纸内封留出右侧及下方空白，四行按同一基线印刷。 */
+.inside {
+  position: absolute;
+  inset: 7.5% 62.4% 8.1% 4.65%;
+  color: #49311d;
+  font:
+    1.15cqw/1.24 Elite,
+    serif;
+}
+.inside h2 {
+  margin: 0 0 0.2cqw;
+  color: inherit;
+  font-size: 4.7cqw;
+  transform: scaleX(0.66);
+}
+.inside dl {
+  margin: 2.55cqw 0 0;
+  display: grid;
+  grid-template-columns: 38% 62%;
+  border-top: 1px solid #60391870;
+  font:
+    600 1.28cqw/1.36 'Songti SC',
+    'STSong',
+    serif;
+}
+.inside dt,
+.inside dd {
+  margin: 0;
+  padding: 0.72cqw 0;
+  border-bottom: 1px solid #60391870;
+}
+.inside dd {
+  font-size: 1.15cqw;
+  display: flex;
+  align-items: center;
+}
+.inside dt small {
+  display: block;
+  font:
+    1.01cqw/1.54 Elite,
+    monospace;
+}
+#approach {
+  display: none;
+}
+.inside p {
+  position: absolute;
+  bottom: 0;
+  margin: 0;
+  font:
+    1.17cqw/1.06 'Courier New',
+    monospace;
+}
+#historyBack {
+  position: absolute;
+  left: 1.35vw;
+  top: clamp(16px, 3svh, 36px);
+  min-height: 36px;
+  font-size: 16px;
+  z-index: 3;
+}
+#historyBack:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.pager {
+  min-height: 44px;
+  gap: 26px;
+  justify-content: center;
+  color: #695d4c;
+}
+.pager button {
+  min-width: 0;
+  padding: 0 4px;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: #84796680;
+  text-underline-offset: 7px;
+}
+.pager #count {
+  min-width: 0;
+  padding: 0;
+}
+.pager #toggle {
+  order: 2;
+}
+.pager #next {
+  order: 3;
+}
+.pager #prev {
+  order: 1;
+}
+.pager #prev,
+.pager #next {
+  font-size: 13px;
+}
+.book.busy .face,
+.book.busy .rear,
+.book.busy .binding,
+.book.busy .jacket {
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+}
+.book.busy .ring {
+  z-index: 7;
+}
+.book.busy .jacket {
+  z-index: 12;
+}
+.book.busy :is(.binding, .rear).turning {
+  z-index: 5;
+}
+.book.busy .turning:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../素材/网页图/01-档案本/02-牛皮纸底板.webp') center/114.286% 131.62%;
+  border-radius: 1.4cqw;
+  z-index: -1;
+}
+.book.busy .binding.turning {
+  transform-origin: 48% center;
+  clip-path: inset(-12% 52% -12% -12%);
+}
+.book.busy .rear.turning {
+  transform-origin: 53.3% center;
+  clip-path: inset(-12% -12% -12% 53.3%);
+}
+.book.busy .front,
+.book.busy .reverse {
+  z-index: 4;
+}
+.book.busy .rear {
+  z-index: 1;
+}
+.book.busy .binding {
+  z-index: 0;
+}
+@media (max-width: 760px) {
+  header:has(#historyBack:not([hidden])) {
+    position: relative;
+    width: min(78vw, 410px);
+    margin-left: min(16vw, 70px);
+  }
+  #historyBack {
+    top: -1px;
+    left: auto;
+    right: calc(100% + 3px);
+    width: clamp(43px, 14vw, 60px);
+    min-height: 44px;
+    line-height: 1;
+    font-size: 14px;
+  }
+  #approach {
+    display: block;
+    font-size: 14px;
+  }
+  #approach dl {
+    margin: 10px 0 16px;
+  }
+  #approach dt {
+    font-weight: bold;
+  }
+  #approach small {
+    margin-left: 0.7em;
+    font-weight: 400;
+  }
+  #approach dd {
+    margin: 3px 0 12px;
+    color: #625446;
+  }
+  .from {
+    font-size: 1.75cqw;
+  }
+  .label {
+    font-size: 1.66cqw;
+  }
+  .cover-en {
+    font-size: 1.6cqw;
+  }
+  .label-row small {
+    font-size: 1.35cqw;
+  }
+  .label-row i {
+    font-size: 2.95cqw;
+  }
+  .cover-name {
+    font-size: 5.9cqw;
+  }
+  .pager {
+    gap: 18px;
+  }
+  .book.busy .rear {
+    z-index: 5;
+  }
+}

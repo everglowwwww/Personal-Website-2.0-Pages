@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f1e8">
+<title>LEOLEE · 个人档案</title>
+<link rel="preload" as="image" href="素材/网页图/01-档案本/02-牛皮纸底板.webp">
+<link rel="preload" as="image" href="素材/网页图/01-档案本/03-封面正面.webp">
+<link rel="preload" as="image" href="素材/网页图/01-档案本/07-回形针照片卡.webp">
+<link rel="stylesheet" href="styles/base.css">
+<link rel="stylesheet" href="styles/archive.css">
+<link rel="stylesheet" href="styles/objects.css">
+<link rel="stylesheet" href="styles/about.css">
+<link rel="stylesheet" href="styles/navigation.css">
+<link rel="stylesheet" href="styles/contact.css">
+<link rel="stylesheet" href="styles/viewer.css">
+<link rel="stylesheet" href="styles/works.css">
+<link rel="stylesheet" href="styles/mockups.css">
+<link rel="stylesheet" href="styles/product-view.css">
+<link rel="stylesheet" href="styles/photo2model.css">
+<link rel="stylesheet" href="styles/pulse.css">
+<link rel="stylesheet" href="styles/experience.css">
+<link rel="stylesheet" href="styles/collections.css">
+<script defer src="scripts/content.js"></script>
+<script defer src="scripts/setup.js"></script>
+<script defer src="scripts/experience.js"></script>
+<script defer src="scripts/intro.js"></script>
+<script defer src="scripts/archive.js"></script>
+<script defer src="scripts/envelope.js"></script>
+<script defer src="scripts/viewer.js"></script>
+<script defer src="scripts/contact.js"></script>
+<script defer src="scripts/works.js"></script>
+<script defer src="scripts/collections.js"></script>
+<script defer src="scripts/app.js"></script>
+</head>
+<body>
+<main>
+<h1 class="sr">李沛霖 · 个人档案</h1>
+
+<!-- 全站导航 -->
+<header hidden>
+  <button id="historyBack" aria-label="Back · 返回打印机" title="返回打印机" hidden>Back</button>
+  <a class="brand" aria-label="LEOLEE Portfolio · 回到个人档案" href="#cover"><span><i>L</i><i>E</i><i>O</i><i>L</i><i>E</i><i>E</i></span>Portfolio</a>
+  <nav aria-label="快捷入口">
+    <a href="#about">About</a><a href="#works">Works</a><a href="#contact">Contact</a>
+    <button id="moreWorks" aria-label="作品目录" aria-controls="workMenu" aria-expanded="false">···</button>
+    <div id="workMenu" hidden><a href="#works">全部作品 / All works</a></div>
+  </nav>
+  <nav class="record-index" hidden aria-label="实习详情目录">
+    <button data-record="top">总览</button>
+  </nav>
+  <div class="project-resources"></div>
+</header>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+    <linearGradient id="wire"><stop stop-color="#584c3a"/><stop offset=".17" stop-color="#e9ddbd"/><stop offset=".55" stop-color="#86765f"/><stop offset=".78" stop-color="#fffff2"/><stop offset="1" stop-color="#574d40"/></linearGradient>
+    <path id="loop" d="M27 25V15a11 11 0 0 0-22 0v50a9.3 9.3 0 0 0 18.6 0V21a6.7 6.7 0 0 0-13.4 0v37"/>
+   <g id="paperclip" fill="none" stroke-linecap="round"><use href="#loop" stroke="#504735" stroke-width="4.9"/><use href="#loop" stroke="url(#wire)" stroke-width="3.7"/><use href="#loop" stroke="#fffbeb" opacity=".87" stroke-width="1.3" x="-.65" y="-.8"/></g>
+<filter id="ink" x="-6%" y="-12%" width="112%" height="124%" color-interpolation-filters="sRGB">
+  <feTurbulence type="fractalNoise" baseFrequency=".53" numOctaves="2" seed="13" result="tooth"/>
+  <feDisplacementMap in="SourceGraphic" in2="tooth" scale="2.1" xChannelSelector="R" yChannelSelector="G"/>
+</filter>
+<clipPath id="edge" clipPathUnits="objectBoundingBox">
+<path d="M .137 .31 L .13 .188 Q .13 .178 .164 .176 L .165 .15 L .302 .15 Q .346 .109 .37 .091 Q .408 .064 .442 .086 Q .498 .111 .501 .143 L .496 .155 L .478 .155 Q .488 .139 .477 .127 Q .46 .103 .425 .092 Q .406 .088 .384 .106 L .326 .15 L .652 .149 L .794 .137 L .799 .166 L .831 .17 L .832 .187 L .847 .19 L .808 .882 Q .809 .894 .789 .897 L .787 .918 L .781 .955 L .147 .926 Q .127 .925 .13 .907 L .143 .718 L .147 .416 L .146 .352 Z"/>
+</clipPath></defs></svg>
+
+
+<!-- 开场打印机 -->
+<section class="press" hidden aria-label="开场票据">
+  <button class="intro-title" hidden aria-label="跳过开场动画"><span></span></button>
+  <div class="machine"><img class="case" alt="针式打印机" src="素材/网页图/03-打印机/01-机身.webp">
+  <div class="window" hidden><img alt="" src="素材/网页图/03-打印机/01-机身.webp"></div>
+  <button class="slot" aria-label="进入档案 · Enter archive"><span class="slip">PERSONAL ARCHIVE<span class="rule"></span><span class="photo-print"></span>
+<strong>Leolee</strong>李沛霖　/　2027<span class="rule"></span>AI PRODUCT &amp; DESIGN<span class="enter-zh">进入档案</span><span class="enter">Enter archive →</span></span></button>
+</div></section>
+
+<!-- 档案本与可拖动物件 -->
+<div class="stage" hidden>
+<div class="book" hidden aria-label="个人档案本" role="group">
+<div class="plate" aria-hidden="true"></div>
+<button class="jacket cover" aria-label="打开个人档案" hidden>
+ <span class="from">From the “Leolee”<br>archive.</span>
+ <span class="label">
+  <span class="cover-name" lang="zh-Hant">個人檔案</span>
+  <span class="cover-en">Personal Archive</span>
+  <span class="label-row"><span>作者<small>Author</small></span><span>李沛霖 / <i>Leolee</i></span></span>
+  <span class="label-row"><span>编号<small>File No.</small></span><span>001</span></span>
+ </span>
+</button>
+<button class="jacket back" aria-label="查看作品与技能" hidden>
+  <i></i><i></i><span class="stamp">PERSONAL ARCHIVE<b>FILED</b>存　档　／　2027</span>
+  <span class="bcode"></span><span class="imprint"><span>LEOLEE　/　001</span><span>END OF FILE</span></span>
+</button>
+<section class="binding" aria-label="研究与实践" hidden>
+ <div class="inside">
+  <h2 lang="zh-Hant">研究與實踐</h2><span>Research &amp; Practice</span>
+  <dl>
+   <dt>智能体开发<small>Skills &amp; Workflows</small></dt><dd>将业务经验转化为可复用的工作流</dd>
+   <dt>评测与迭代<small>Agent Evaluation</small></dt><dd>通过评测与问题归因优化模型表现</dd>
+   <dt>生成式创作<small>Generative AI</small></dt><dd>探索 AI 在视觉与内容创作中的应用</dd>
+   <dt>交互设计<small>Interaction Design</small></dt><dd>让复杂的产品拥有直观的使用体验</dd>
+  </dl>
+  <p>AI Product /<br>Design &amp; Technology</p>
+ </div>
+<a href="#experience" aria-label="实习经历与个人履历" draggable="false" class="fold">
+  <!-- 各层共用同一张 1080 × 720 原图，取袋底与盖边的素纸补回被遮住的纸面。 -->
+  <svg aria-hidden="true" viewBox="0 0 1080 720">
+    <defs>
+      <image id="kraft" width="1080" height="720" href="素材/网页图/02-内页试样/B01-绕绳档案袋.webp"/>
+      <clipPath id="pocket">
+        <path d="M8 43L42 103L270 94Q285 94 300 106L340 135Q351 142 368 142H712Q730 142 740 135L780 106Q795 94 810 94L1042 103L1072 43V710H8Z"/>
+      </clipPath>
+      <clipPath id="lapel">
+        <path d="M7 22H1073L1072 36Q1041 101 999 166Q995 175 982 175L102 179Q89 179 82 169Q36 104 7 36Z"/>
+      </clipPath>
+      <clipPath id="upperDisc"><circle cx="536" cy="103" r="49.5"/></clipPath>
+      <clipPath id="lowerDisc"><ellipse cx="539" cy="286" rx="45" ry="46.5"/></clipPath>
+      <clipPath id="repair"><path d="M8 38H1072V208H747L743 338L652 351L604 320L597 354H466V210H8Z"/></clipPath>
+      <clipPath id="seam"><path d="M7 0H42V220H7ZM1043 0H1073V220H1043Z"/></clipPath>
+      <clipPath id="lidPatch"><path d="M474 44H598V180H474Z"/></clipPath>
+      <linearGradient id="insidePocket" x2="0" y2="1">
+        <stop stop-color="#4a1e00" stop-opacity=".26"/><stop offset="1" stop-color="#331800" stop-opacity=".82"/>
+      </linearGradient>
+    </defs>
+    <rect x="9" y="26" width="1062" height="164" rx="15" fill="#ae6e34"/>
+    <rect x="9" y="26" width="1062" height="164" rx="15" fill="url(#insidePocket)"/>
+  </svg>
+  <div class="paper" aria-hidden="true"><div>INTERNSHIP RECORD <b>/ 03</b></div></div>
+  <svg class="pocket" aria-hidden="true" viewBox="0 0 1080 720">
+    <g clip-path="url(#pocket)">
+      <use href="#kraft"/>
+      <g clip-path="url(#repair)">
+        <use href="#kraft" y="-321"/>
+        <g clip-path="url(#seam)"><use href="#kraft" y="-215"/></g>
+      </g>
+      <path d="M42 106L270 97Q285 97 300 109L340 138Q351 145 368 145H712Q730 145 740 138L780 109Q795 97 810 97L1042 106" fill="none" stroke="#fce0a2" stroke-width="5"/>
+    </g>
+  </svg>
+  <svg class="flap" aria-hidden="true" viewBox="0 0 1080 720">
+    <g clip-path="url(#lapel)">
+      <use href="#kraft"/>
+      <g clip-path="url(#lidPatch)"><use href="#kraft" x="166"/></g>
+      <g class="disc"><use href="#kraft" clip-path="url(#upperDisc)"/></g>
+      <circle class="rivet" cx="536" cy="103" r="15" fill="#78421b" stroke="#ecc17b" stroke-width="4"/>
+    </g>
+  </svg>
+  <svg class="fastening" aria-hidden="true" viewBox="0 0 1080 720">
+    <!-- 绳的两段依次绕过上、下扣，解开时同一根绳向右滑出。 -->
+    <defs>
+      <path id="twine" d="M494 275Q502 246 581 126C617 40 458 38 492 126L580 263C605 332 487 362 493 279C497 236 578 223 583 298C629 279 651 367 721 307C820 216 927 301 875 403C816 503 700 433 761 369C821 308 916 506 990 428"/>
+    </defs>
+    <g class="string" fill="none" stroke-linecap="round">
+      <use href="#twine" stroke="#633211" stroke-width="11" opacity=".68" y="5"/>
+      <use href="#twine" stroke="#dcb989" stroke-width="8"/>
+      <use href="#twine" stroke="#fff1d1" stroke-width="4" y="-2"/>
+    </g>
+    <use class="knot" href="#kraft" clip-path="url(#upperDisc)"/>
+    <g class="disc"><use href="#kraft" clip-path="url(#lowerDisc)"/></g>
+  </svg>
+  <div class="ink">Experience<span>实习经历</span></div>
+</a>
+</section>
+<!-- 同一张内页的正面。档案资料保留为可编辑文字。 -->
+<section class="face front" aria-label="个人档案">
+<div class="bio">
+<big>Leolee</big>
+<div class="subtitle">PERSONAL ARCHIVE &nbsp;／&nbsp; 李沛霖</div>
+<div class="data">
+  <div class="record">Profile Record</div>
+  <div class="identity">
+    <div><small>NAME</small>李沛霖 / Leolee</div>
+    <div class="role"><small>ROLE</small>AI 产品经理 · 设计<br>AI Product Manager (AIPM) · Design</div>
+  </div>
+  <div class="focus"><small>FOCUS</small>
+    <div><b>技能与工作流开发</b><span>Skill &amp; Workflow Development</span></div>
+    <div><b>智能体与技能评测</b><span>Agent / Skill Evaluation &amp; Iteration</span></div>
+    <div><b>生成式创作</b><span>AIGC</span></div>
+    <div><b>交互设计</b><span>Interaction Design</span></div>
+  </div>
+  <div class="education"><small>EDUCATION</small>
+    <div><b>清华大学</b><span>硕士在读</span><span>2025.09 – 2028.06</span></div>
+    <div><b>哈尔滨工业大学</b><span>本科</span><span>2020.09 – 2025.06</span></div>
+    <p class="honors"><span>专业排名 <strong>1/82</strong></span><span>保研至清华大学</span></p>
+  </div>
+  <div class="internships"><small>INTERNSHIPS</small>
+  </div>
+</div>
+<aside>LEOLEE / PERSONAL FILE · 2027</aside></div>
+<a href="#about" aria-label="自我介绍与简历" draggable="false" class="portrait"><div><span class="credit">LEOLEE / 2027</span><span class="id">About &amp; CV<b>自我介绍与简历</b></span></div></a>
+
+</section>
+<!-- 背面随内页翻转，右侧物件留在封底上。 -->
+<section class="face reverse" aria-label="作品与技能" hidden>
+<div class="sheet paper"><div class="line"><span>AI PRODUCT &amp; DESIGN</span><span>FILE No. 02</span></div><small>FILE 02</small></div>
+<a href="#works" aria-label="个人作品集" draggable="false" class="edition">
+  <span class="leaves" aria-hidden="true"><i></i><i></i><i></i></span>
+  <div class="cloth"><div class="meta"><span>LEOLEE</span><span>AI &amp; DESIGN &nbsp; / &nbsp; VOL. 01</span></div>
+<div class="title">Portfolio<span>个人作品集</span></div><div class="print"><i></i><i></i><i></i><i></i></div></div>
+</a>
+<div class="checkmark" aria-hidden="true">
+<svg viewBox="0 0 180 134">
+ <defs><path id="sealCurve" d="M25 68a65 42 0 0 1 130 0"/></defs>
+ <g fill="none" stroke="currentColor"><ellipse cx="90" cy="67" rx="84" ry="59" stroke-width="4"/><ellipse cx="90" cy="67" rx="77" ry="52" stroke-width="1.6"/><path d="M20 49H160M20 85H160" stroke-width="2"/></g>
+ <g fill="currentColor" text-anchor="middle" font-family="Elite,serif">
+ <text font-size="15"><textPath href="#sealCurve" startOffset="50%">L E O L E E</textPath></text>
+ <text x="90" y="77" font-size="27">★ 2027 ★</text><text x="90" y="106" font-size="14">ARCHIVE</text>
+ </g>
+</svg>
+</div>
+<a href="#skills" class="cassette" aria-label="技能标签" draggable="false">
+<svg aria-hidden="true" viewBox="0 0 500 318" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="shell" x2=".23" y2="1"><stop stop-color="#fdf8e9"/><stop offset=".6" stop-color="#e1d9c4"/><stop offset="1" stop-color="#b9ae99"/></linearGradient>
+  <linearGradient id="windowEdge" x2="0" y2="1"><stop stop-color="#6a5d48"/><stop offset=".4" stop-color="#d3c4a5"/><stop offset="1" stop-color="#fffbeb"/></linearGradient>
+  <radialGradient id="steel" cx=".31" cy=".23" r=".8"><stop stop-color="#fff"/><stop offset=".52" stop-color="#b9ab92"/><stop offset=".86" stop-color="#514942"/><stop offset="1" stop-color="#998975"/></radialGradient>
+  <radialGradient id="hub"><stop offset=".5" stop-color="#494031"/><stop offset=".88" stop-color="#1c1915"/><stop offset="1" stop-color="#63594c"/></radialGradient>
+  <pattern id="ribs" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1H4" stroke="#55482e" stroke-opacity=".24"/><path d="M0 3H4" stroke="#fff" stroke-opacity=".61"/></pattern>
+  <g id="screw">
+   <circle r="10" fill="url(#windowEdge)"/><circle r="8.3" fill="url(#steel)" stroke="#6a5a42"/>
+   <path d="M0 -5V5M-5 0H5" stroke="#352f29" stroke-width="2.5" transform="rotate(-22)"/>
+  </g>
+  <g id="reel">
+   <circle r="38" fill="#201d18" stroke="#f5edda" stroke-width="3"/>
+   <circle r="31" fill="url(#shell)" stroke="#a39883" stroke-width="2"/>
+   <circle r="23" fill="url(#hub)"/>
+   <g class="spool" fill="#ded7c4">
+    <path id="tooth" d="M-4 -24H4V-15H-4Z"/>
+    <use href="#tooth" transform="rotate(60)"/><use href="#tooth" transform="rotate(120)"/><use href="#tooth" transform="rotate(180)"/><use href="#tooth" transform="rotate(240)"/><use href="#tooth" transform="rotate(300)"/>
+   </g>
+  </g>
+ </defs>
+ <rect x="2" y="5" width="496" height="311" rx="15" fill="#857963"/>
+ <rect x="3" y="2" width="493" height="308" rx="14" fill="url(#shell)" stroke="#a19278" stroke-width="2"/>
+ <rect x="10" y="9" width="480" height="293" rx="10" fill="url(#ribs)" stroke="#a59882"/>
+ <rect x="24" y="18" width="452" height="215" rx="20" fill="#fbf7e7"/>
+ <rect x="25" y="17" width="450" height="212" rx="19" fill="#ebdfbd" stroke="#958973" stroke-width="2"/>
+ <path d="M26 104H474V146H26Z" fill="#ab422a"/><path d="M26 150H474V166H26Z" fill="#ca7934"/><path d="M26 170H474V182H26Z" fill="#e2ab4e"/>
+ <g fill="#392f24" font-family="Elite,monospace">
+  <rect x="43" y="37" width="46" height="48" rx="3"/>
+  <text x="66" y="75" text-anchor="middle" fill="#eee5cc" font-size="38">A</text>
+  <text x="112" y="78" font-size="51">Skills</text>
+  <text x="308" y="75" font-family="Songti SC,serif" font-size="30">技能标签</text>
+  <path d="M107 88H453" stroke="#806749" stroke-width="1.5"/>
+  <text x="43" y="215" font-family="Arial,sans-serif" font-weight="bold" font-size="25">C–60</text>
+  <text x="290" y="214" font-size="16">NORMAL / TYPE I</text>
+ </g>
+ <rect x="83" y="101" width="334" height="94" rx="47" fill="url(#windowEdge)" stroke="#a39271"/>
+ <rect x="87" y="105" width="326" height="86" rx="43" fill="#302c25"/>
+ <rect x="183" y="119" width="134" height="57" rx="7" fill="#88755c" stroke="#b7ad94" stroke-width="3"/>
+ <path d="M184 121H236Q240 148 236 174H184ZM316 121H296Q289 148 296 174H316Z" fill="#241b16"/>
+ <path d="M185 122H316L311 131H185Z" fill="#fff" opacity=".16"/>
+ <path d="M191 166H311" stroke="#f3e6c5" stroke-width="9" stroke-dasharray="2 11"/>
+ <use href="#reel" x="130" y="148"/><use href="#reel" x="370" y="148"/>
+ <path d="M77 309L92 244H408L423 309" stroke="#968771" stroke-width="3" fill="url(#shell)"/>
+ <path d="M81 309L95 247H405L419 309" stroke="#faf1dc" stroke-width="2" fill="none"/>
+ <g stroke="url(#windowEdge)" stroke-width="4" fill="#302920">
+  <circle cx="126" cy="285" r="13"/><circle cx="374" cy="285" r="13"/>
+  <rect x="165" y="268" width="21" height="24" rx="8"/><rect x="314" y="268" width="21" height="24" rx="8"/>
+ </g>
+ <use href="#screw" x="20" y="20"/><use href="#screw" x="480" y="20"/><use href="#screw" x="20" y="292"/><use href="#screw" x="480" y="292"/><use href="#screw" x="250" y="259"/>
+</svg></a>
+
+
+</section>
+<section class="rear" aria-label="工作之外与联系" hidden>
+<a href="#photo" aria-label="工作之外" draggable="false" class="obj film">
+ <span class="caption">Off Duty <span>工作之外</span></span>
+ <img src="素材/网页图/02-内页试样/C02-三格胶片.webp" alt="三格胶片">
+ <svg class="clip" viewBox="0 0 32 80" aria-hidden="true">
+   <use href="#paperclip"/>
+ </svg>
+</a>
+<div class="postage" aria-hidden="true">
+<span class="stamp-paper">
+<svg viewBox="0 0 150 188">
+ <defs><pattern id="hatch" width="2.8" height="2.8" patternUnits="userSpaceOnUse"><path d="M0 1H3" stroke="#efe3c4" stroke-width=".65"/></pattern></defs>
+ <rect x="12" y="13" width="126" height="162" fill="#eadcbd" stroke="#3a6159" stroke-width="2"/>
+ <rect x="16" y="17" width="118" height="127" fill="#a7b6a0"/>
+ <circle fill="#b84b2a" cx="95" cy="55" r="22"/>
+ <path fill="#eee4c9" d="M16 102L57 43L75 70L86 60L134 113V130H16Z"/>
+ <path fill="#658478" d="M16 98L43 65L40 76L56 59L51 78L61 69L80 96L88 73L134 114V135H16Z"/>
+ <path fill="#264e47" d="M16 87L59 108L81 103L134 77V144H16Z"/>
+ <path d="M66 110Q120 114 59 122T86 144H109Q53 132 86 125T66 110" fill="#e6dbc0"/>
+ <rect x="16" y="17" width="118" height="127" fill="url(#hatch)"/>
+ <text x="21" y="51" fill="#213d33" font-size="35" font-family="Georgia">08</text>
+ <text x="75" y="166" text-anchor="middle" fill="#29443c" font-size="15">AIR MAIL</text>
+</svg>
+</span>
+</div>
+
+<a href="#contact" aria-label="联系方式" draggable="false" class="contact">
+  <div class="line"><span>LEOLEE</span><span>PERSONAL CARD</span></div>
+  <div class="ink">Contact<span>联系方式</span></div>
+  <svg class="postmark" viewBox="0 0 212 128" aria-hidden="true" fill="none" stroke="currentColor">
+    <g stroke-width="2">
+      <path id="cancelLine" d="M3 44C26 24 54 61 86 40"/>
+      <use href="#cancelLine" y="14"/><use href="#cancelLine" y="28"/><use href="#cancelLine" y="42"/>
+      <circle cx="144" cy="64" r="60"/><circle cx="144" cy="64" r="40"/>
+      <path d="M118 50H170V79H118ZM119 51L144 68L169 51M119 78L137 64M169 78L151 64" stroke-width="3"/>
+    </g>
+    <circle cx="144" cy="64" r="55"/>
+    <path id="airRoute" d="M100 64a44 44 0 0 1 88 0" stroke="none"/>
+    <g fill="currentColor" stroke="none" text-anchor="middle" font-family="Elite,serif">
+      <text font-size="14" letter-spacing="3"><textPath href="#airRoute" startOffset="50%">AIR MAIL</textPath></text>
+      <text x="144" y="116" font-size="14">2027</text>
+      <text x="96" y="72" font-size="15">✶</text><text x="192" y="72" font-size="15">✶</text>
+    </g>
+  </svg>
+</a>
+
+</section>
+<img class="ring" alt="" src="素材/网页图/01-档案本/09-装订环/1-下片.png" style="--offset:157">
+<img class="ring" alt="" src="素材/网页图/01-档案本/09-装订环/1-上片.png" style="--offset:157">
+<img class="ring" alt="" src="素材/网页图/01-档案本/09-装订环/2-下片.png" style="--offset:371">
+<img class="ring" alt="" src="素材/网页图/01-档案本/09-装订环/2-上片.png" style="--offset:371">
+<img class="ring" alt="" src="素材/网页图/01-档案本/09-装订环/3-下片.png" style="--offset:584">
+<img class="ring" alt="" src="素材/网页图/01-档案本/09-装订环/3-上片.png" style="--offset:584">
+</div>
+</div>
+<nav class="pager" hidden aria-label="档案本翻页">
+  <button id="prev" hidden>← Previous</button>
+  <button id="toggle" hidden>Open</button>
+  <button id="next" hidden>Next →</button>
+  <span class="sr" id="count" role="status"></span>
+</nav>
+
+<!-- 实习档案 · 直接访问 #experience 或从档案袋进入 -->
+<section id="internshipFile" aria-labelledby="recordTitle" hidden>
+  <div class="record-overview">
+    <div class="record-sheet">
+      <svg class="record-clip" viewBox="0 0 32 80" aria-hidden="true"><use href="#paperclip"/></svg>
+      <div class="record-heading">
+        <div>
+          <small>LEOLEE &nbsp; / &nbsp; PERSONAL ARCHIVE</small>
+          <h2 id="recordTitle">Experience <span>实习经历</span></h2>
+        </div>
+        <div class="record-stamp" aria-hidden="true">INTERNSHIP<br><strong>实习档案</strong></div>
+      </div>
+      <table aria-label="各部门实习经历与工作记录">
+        <thead><tr>
+          <th scope="col">公司 <small>Company</small></th>
+          <th scope="col">部门 <small>Department</small></th>
+          <th scope="col">岗位 <small>Role</small></th>
+          <th scope="col">时间 <small>Period</small></th>
+        </tr></thead>
+      </table>
+      <footer><span>李沛霖 &nbsp; / &nbsp; AI Product &amp; Design</span></footer>
+    </div>
+  </div>
+  <div class="record-pages"></div>
+</section>
+
+<!-- About · 教育和实习经历复用档案表 -->
+<section id="profile" aria-labelledby="bio-name" hidden>
+  <div class="profile-hero">
+    <button class="profile-card" aria-expanded="false" aria-controls="interests" aria-label="李沛霖 · 查看研究与实践方向">
+      <span class="stack">
+        <span class="credit">LEOLEE / 2027</span>
+        <span class="signature">Leolee <small>李沛霖</small><br><em>AI Product &amp; Design</em></span>
+      </span>
+    </button>
+    <div id="interests">
+      <span>工作流开发<small>Skills &amp; Workflows</small></span>
+      <span>生成式创作<small>AIGC</small></span>
+      <span>知识库搭建<small>Knowledge Base</small></span>
+      <span>交互设计<small>Interaction Design</small></span>
+      <span>智能体评测<small>Agent Evaluation</small></span>
+      <span>原型验证<small>Prototyping</small></span>
+    </div>
+    <div class="identity-note">
+      <h2 id="bio-name">李沛霖 <span>/ Leolee</span></h2>
+      <p>AI 产品经理 · 设计　/　清华大学硕士在读</p>
+    </div>
+  </div>
+  <article class="cv">
+    <p>我做 AI 产品时，习惯先把重复的工作拆开，看看哪些步骤可以交给 AI，哪些需要人来判断。在美团，我参与搭建了识别绩效方案风险的工作流，也把智能体出错的案例整理成评测用例。</p>
+    <p>我也用原型验证交互设计。在 Hikvision，我梳理了用户如何通过文字或图片检索内容，以及如何收藏搜索结果。</p>
+    <div id="approach"></div>
+    <div class="history"></div>
+    <footer><a href="#works">Works →</a><a href="#contact">Contact →</a></footer>
+  </article>
+</section>
+
+<!-- Contact · 三键打印机 -->
+<section id="receipt" aria-label="联系方式" hidden>
+  <div class="machine">
+    <img class="case" alt="针式打印机" src="素材/网页图/03-打印机/01-机身.webp">
+    <div class="window" hidden><img alt="" src="素材/网页图/03-打印机/01-机身.webp"></div>
+    <div class="key-strip" aria-label="选择小票"></div>
+    <div class="key-row" aria-label="打印机按键"></div>
+    <div class="slot" aria-hidden="true"></div>
+  </div>
+  <div class="desk"></div>
+  <span class="sr" role="status" id="printStatus"></span>
+</section>
+
+<!-- Works · 作品索引与独立项目页 -->
+<section id="offDuty" class="collection" hidden aria-label="工作之外">
+  <div class="collection-bar">
+    <h2>Off Duty <span>工作之外</span></h2>
+    <span class="edition-mark">LEOLEE &nbsp; / &nbsp; PHOTO DIARY</span>
+  </div>
+  <div class="roll-layout">
+    <div class="roll-caption" aria-live="polite" aria-atomic="true">
+      <div class="frame-count"></div>
+      <h3></h3>
+      <p></p>
+    </div>
+    <div class="prints"></div>
+    <div class="negatives" role="group" aria-label="选择照片"></div>
+  </div>
+</section>
+
+<section id="skillDeck" class="collection" hidden aria-label="技能标签">
+  <div class="collection-bar">
+    <h2>Skills <span>技能标签</span></h2>
+    <span class="edition-mark">LEOLEE &nbsp; / &nbsp; MIXTAPE</span>
+  </div>
+  <div class="deck-layout">
+    <div class="tape-player">
+      <div class="tape-art"></div>
+      <div class="track-selector" role="group" aria-label="选择技能"></div>
+    </div>
+    <div class="liner-notes"></div>
+  </div>
+</section>
+
+<section id="works" hidden aria-label="作品索引">
+  <h2 aria-label="Leolee Works">
+    <svg viewBox="0 0 1200 108" aria-hidden="true">
+      <text x="-9" y="104" textLength="1202" lengthAdjust="spacingAndGlyphs">LEOLEE WORKS</text>
+    </svg>
+  </h2>
+  <div class="work-info">
+    <div class="work-signature"><span>李沛霖 <span>AI Product &amp; Design</span></span></div>
+    <div class="work-filters" role="group" aria-label="作品分类"></div>
+    <div class="work-options" role="group" aria-label="显示选项">
+      <button id="textMode" aria-pressed="false" aria-label="纯文字索引 Text mode">Text mode</button>
+      <button id="mono" aria-pressed="false" aria-label="黑白预览 Monochrome">Monochrome</button>
+    </div>
+  </div>
+  <div class="works-wall"></div>
+</section>
+<section id="project" hidden aria-label="项目档案">
+  <div class="project-notes">
+    <div class="project-id"></div>
+    <h2></h2>
+    <div class="project-type"></div>
+    <p></p>
+    <div class="project-links"></div>
+    <div class="project-controls">
+      <div class="project-actions">
+        <button id="playSlides" aria-pressed="false">播放图集</button>
+        <button id="fullImage">查看原图</button>
+      </div>
+      <div class="project-films"></div>
+      <div class="project-paging"><nav class="chapters" aria-label="项目画面"></nav></div>
+    </div>
+  </div>
+  <div class="project-stage">
+    <div class="project-machine">
+      <button class="gallery" aria-label="下一张作品图"></button>
+      <video id="projectClip" muted playsinline controls preload="none" hidden></video>
+      <div class="machine-keys" hidden>
+        <button class="machine-prev" aria-label="上一张" title="上一张"></button>
+        <button class="machine-next" aria-label="下一张" title="下一张"></button>
+        <button class="machine-run" aria-label="播放短片" title="播放短片" aria-controls="projectClip"></button>
+      </div>
+    </div>
+    <span class="project-caption" aria-live="polite" hidden></span>
+  </div>
+</section>
+
+<!-- 小票和原图查看器 -->
+<dialog id="viewer" aria-label="放大查看">
+  <div id="inspect"></div>
+  <div class="inspect-bar">
+    <button id="earlier" aria-label="上一张">←</button>
+    <span id="number"></span>
+    <button id="later" aria-label="下一张">→</button>
+    <button id="putBack" autofocus>放回</button>
+  </div>
+</dialog>
+</main>
+<dialog id="detail" aria-labelledby="title">
+  <div class="dhead"><span id="serial"></span><button id="close" aria-label="关闭并返回档案本" autofocus>Close ×</button></div>
+  <h2 id="title"></h2>
+  <div id="chinese"></div>
+  <p id="placeholder"></p>
+  <button id="return">← 返回档案本</button>
+</dialog>
+</body></html>

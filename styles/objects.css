@@ -1,0 +1,266 @@
+/* 实习档案袋。纸张在袋口后面，翻盖越过垂直位置后落到纸张背后。 */
+.fold {
+  aspect-ratio: 3 / 2;
+  filter: drop-shadow(0.08cqw 0.16cqw 0.12cqw #391a003b) drop-shadow(0.4cqw 0.74cqw 0.58cqw #452c1633);
+}
+.fold svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fold .paper {
+  position: absolute;
+  z-index: 1;
+  top: 21%;
+  height: 72%;
+  width: 88%;
+  left: 6%;
+  padding: 0.56cqw 1.04cqw;
+  background-color: #f9f6ef;
+  font:
+    0.95cqw/1.32 Elite,
+    'Songti SC',
+    serif;
+}
+.fold .paper div {
+  display: flex;
+  justify-content: space-between;
+}
+.fold .paper div:first-child {
+  border-bottom: 1px solid #846e56;
+  padding-bottom: 0.12cqw;
+  margin-bottom: 0.32cqw;
+  font-size: 0.86cqw;
+  letter-spacing: 0.06em;
+}
+.fold .paper div:first-child b {
+  color: var(--accent);
+}
+.fold .pocket {
+  z-index: 2;
+  filter: drop-shadow(0 -0.09cqw 0.08cqw #481d0038);
+}
+.fold .flap {
+  transform-origin: center 3.3%;
+  z-index: 3;
+  filter: drop-shadow(0 0.22cqw 0.12cqw #461f0077);
+}
+.fold .disc {
+  filter: drop-shadow(2px 7px 5px #3c1900ae);
+}
+.flap.lifting + .fastening .knot,
+.flap .rivet,
+.flap.turned .disc {
+  display: none;
+}
+.flap.turned {
+  z-index: 0;
+  filter: brightness(0.82);
+}
+.flap.turned .rivet {
+  display: block;
+}
+.fold .fastening {
+  z-index: 4;
+}
+.fold .string {
+  stroke-dasharray: 965 2000;
+}
+.fold .ink {
+  z-index: 5;
+}
+
+/* 精装册。封面与纸页共用左侧折线，原有的整册抬起动作仍在链接上。 */
+.cloth,
+.leaves,
+.leaves i {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  transform-origin: 5% center;
+}
+.cloth {
+  background: #244643 var(--grain) center/62cqw;
+  background-blend-mode: multiply;
+  overflow: hidden;
+  isolation: isolate;
+}
+.leaves {
+  inset: 0.5% 0.5% 0.5% 1%;
+}
+.leaves i {
+  background: linear-gradient(90deg, #ac9e83, #ede7d5 75%, #faf4e5) center/cover;
+  box-shadow:
+    inset -0.06cqw 0 #91714a77,
+    0.06cqw 0.07cqw 0.08cqw #442f2059;
+}
+.leaves:after {
+  content: '';
+  position: absolute;
+  bottom: 1%;
+  left: 77%;
+  width: 4%;
+  height: 16%;
+  background: repeating-linear-gradient(90deg, #ffffff18 0 0.05cqw, #26050414 0.05cqw 0.1cqw), #ac4128;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 81%, 0 100%);
+}
+
+/* 航空信笺。双线框和邮戳沿用旁边邮票的红绿油墨。 */
+.contact {
+  --postal: #2d514c;
+  aspect-ratio: 2.22;
+  padding: 1.4cqw 1.65cqw 1cqw 2.4cqw;
+  background:
+    linear-gradient(117deg, #ffefcaf2, #f7e9ca84 68%, #dfc89f91),
+    var(--grain) center/32cqw;
+  box-shadow:
+    inset 0 0.1cqw #fff4dd,
+    inset 0 -0.1cqw #a6875c80,
+    1px 2px 1px #43290055,
+    0.35cqw 0.56cqw 0.7cqw #45291540;
+  color: var(--postal);
+}
+.contact:before,
+.contact:after {
+  content: '';
+  position: absolute;
+  inset: 0.48cqw;
+  border: 0.065cqw solid #35534bcd;
+  pointer-events: none;
+}
+.contact:after {
+  inset: 0.66cqw;
+  border-width: 0.04cqw;
+  background: repeating-linear-gradient(
+      135deg,
+      #a94731 0 0.56cqw,
+      transparent 0.56cqw 1cqw,
+      #355859 1cqw 1.56cqw,
+      transparent 1.56cqw 2cqw
+    )
+    left top / 0.75cqw 100% no-repeat;
+}
+.contact .line {
+  font-size: 0.94cqw;
+  letter-spacing: 0.075em;
+  border-color: #33554f9e;
+  padding-bottom: 0.37cqw;
+}
+.contact .ink {
+  margin-top: 1.08cqw;
+  color: #943d29;
+  font-size: 2.9cqw;
+  text-shadow: 0.03cqw 0.06cqw #fff4df;
+}
+.contact .ink span {
+  margin-top: 0.42cqw;
+  color: var(--postal);
+  font-size: 1.32cqw;
+  letter-spacing: 0.32em;
+}
+.postmark {
+  position: absolute;
+  right: 6%;
+  top: 36%;
+  width: 35%;
+  rotate: -13deg;
+  opacity: 0.82;
+  mix-blend-mode: multiply;
+}
+.stamp-paper:before {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 30%;
+  aspect-ratio: 1;
+  z-index: 1;
+  background: linear-gradient(135deg, #9f8a69 5%, #fbf3d8 29%, #d5c4a5 49%, transparent 51%);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+  transform: scale(0);
+  transform-origin: bottom right;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .book:not(.busy) .fold:hover:not(.held) {
+    transform: scale(1.025);
+  }
+  .cloth,
+  .leaves i,
+  .leaves:after {
+    transition:
+      transform 0.52s cubic-bezier(0.24, 0.66, 0.24, 1),
+      box-shadow 0.4s;
+  }
+  .book:not(.busy) .edition:is(:hover, :focus-visible):not(.held) .cloth {
+    transform: perspective(285cqw) rotateY(-24deg);
+    box-shadow: 0.78cqw 0.38cqw 0.7cqw #2b190950;
+  }
+  .book:not(.busy) .edition:is(:hover, :focus-visible):not(.held) .leaves i:nth-child(2) {
+    transform: perspective(285cqw) rotateY(-11deg);
+  }
+  .book:not(.busy) .edition:is(:hover, :focus-visible):not(.held) .leaves i:last-child {
+    transform: perspective(285cqw) rotateY(-18deg);
+  }
+  .book:not(.busy) .edition:is(:hover, :focus-visible):not(.held) .leaves:after {
+    transform: translateY(59%);
+    transition-delay: 0.11s;
+  }
+  .checkmark svg {
+    transition:
+      transform 0.33s,
+      opacity 0.22s,
+      color 0.22s;
+  }
+  .book:not(.busy) .checkmark:not(.held):hover svg {
+    animation: imprint 0.48s ease-out;
+    color: #a92916;
+    opacity: 1;
+    transform: rotate(3deg);
+  }
+  .stamp-paper,
+  .postage svg,
+  .stamp-paper:after,
+  .stamp-paper:before {
+    transition:
+      transform 0.38s,
+      filter 0.38s,
+      clip-path 0.38s;
+  }
+  .postage svg,
+  .stamp-paper:after {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 100% 100%, 0 100%);
+  }
+  .book:not(.busy) .postage:not(.held):hover .stamp-paper {
+    transform: translateY(-0.5cqw) rotate(6deg) scale(1.05);
+    filter: drop-shadow(0.16cqw 0.25cqw 0.15cqw #34200b48) drop-shadow(0.35cqw 0.74cqw 0.46cqw #59300749);
+  }
+  .postage:not(.held):hover svg,
+  .postage:not(.held):hover .stamp-paper:after {
+    clip-path: polygon(0 0, 100% 0, 100% 76%, 70% 100%, 0 100%);
+  }
+  .postage:not(.held):hover .stamp-paper:before {
+    transform: scale(1);
+  }
+}
+@keyframes imprint {
+  0% {
+    transform: rotate(0);
+  }
+  29% {
+    transform: scale(1.075) rotate(-4deg);
+    opacity: 0.62;
+  }
+  52% {
+    transform: scale(0.94) rotate(4deg);
+    opacity: 1;
+  }
+  72% {
+    transform: scale(1.02) rotate(2deg);
+  }
+  100% {
+    transform: rotate(3deg);
+  }
+}

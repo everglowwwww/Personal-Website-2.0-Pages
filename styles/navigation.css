@@ -1,0 +1,116 @@
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition {
+    pointer-events: none;
+  }
+  ::view-transition-old(root) {
+    animation: depart 0.23s ease-in both;
+  }
+  ::view-transition-new(root) {
+    animation: arrive 0.28s ease-out both;
+  }
+  @keyframes depart {
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+  .profile-card,
+  #interests span {
+    transition:
+      rotate 0.4s,
+      opacity 0.3s,
+      translate 0.4s;
+  }
+  .profile-card[aria-expanded='true'] {
+    rotate: -1.5deg;
+  }
+  dialog,
+  dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.21s,
+      translate 0.24s,
+      display 0.24s allow-discrete,
+      overlay 0.24s allow-discrete;
+  }
+  dialog {
+    translate: 0 16px;
+  }
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 1;
+    translate: 0;
+  }
+  @starting-style {
+    dialog[open],
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+    dialog[open] {
+      translate: 0 16px;
+    }
+  }
+}
+
+/* 导航索引 */
+header {
+  z-index: 40;
+}
+header nav {
+  position: relative;
+}
+#moreWorks {
+  position: absolute;
+  right: 33.333%;
+  top: 0;
+  height: 100%;
+  width: 2.3em;
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+#moreWorks:hover,
+#moreWorks[aria-expanded='true'] {
+  color: var(--accent);
+}
+#workMenu {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 33.333%;
+  width: 204px;
+  max-height: min(60svh, 450px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--stock) var(--grain) center/680px;
+  border: 1px solid var(--line);
+  box-shadow: 2px 4px 7px #27160014;
+}
+#workMenu .menu-group {
+  padding: 6px 9px;
+  border-block: 1px solid #71675a80;
+  background: #8d602012;
+  font-size: 13px;
+  color: var(--accent);
+}
+header #workMenu a {
+  display: block;
+  text-align: left;
+  border: 0;
+  padding: 9px;
+  min-height: 32px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+header #workMenu a + a {
+  border-top: 1px solid #71675a80;
+}
+@media (max-width: 480px) {
+  #workMenu {
+    left: auto;
+    right: -1px;
+  }
+}

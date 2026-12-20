@@ -1,0 +1,333 @@
+/* 机身的尺寸、倒角和落影以展示区宽度为单位，索引与详情等比例。 */
+.apparatus {
+  position:relative;
+  display:block;
+  pointer-events:none;
+  font:2cqw/1 Elite,serif;
+  color:#534a3f;
+  filter:drop-shadow(.5cqw 1cqw .65cqw #3e2a192c) drop-shadow(1cqw 2.5cqw 2cqw #392c1d24);
+}
+.housing, .foot, .work-screen { display:block; position:absolute }
+.housing {
+  inset:0;
+  border-radius:3.2cqw;
+  background:
+    linear-gradient(123deg,#fff6,transparent 34%,#58452a0f 85%),
+    var(--grain) center/117cqw, #d5cbb8;
+  background-blend-mode:normal,multiply,normal;
+  box-shadow:
+    inset .4cqw .45cqw .5cqw #fff9,
+    inset -.38cqw -.5cqw .47cqw #6b5b4694,
+    inset 0 0 0 .16cqw #766a58b0,
+    0 .54cqw .12cqw #796b58, 0 .84cqw .25cqw #392b1b55;
+}
+.work-screen {
+  overflow:hidden;
+  background:#211f19;
+  border-radius:1cqw;
+  box-shadow:0 .3cqw .12cqw #fff9, 0 -.2cqw .12cqw #423b30, inset 0 .35cqw 1cqw #000a;
+}
+.work-screen img {
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:contain;
+  opacity:0;
+}
+.work-screen img.showing { opacity:1 }
+.work-screen::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  box-shadow:inset 0 .55cqw .85cqw #21190e55, inset .5cqw 0 1cqw #170e0a24;
+  background:linear-gradient(119deg,#fffff61f 0%,transparent 35%,transparent 67%,#fff1 70%,transparent 85%);
+}
+.engraving, .vents, .indicator { position:absolute; display:block }
+.engraving { left:8%; bottom:4%; letter-spacing:.07em; text-shadow:0 .18cqw #fff9 }
+.vents {
+  width:17%; height:6%;
+  background:repeating-linear-gradient(90deg,#4b4236 0 .42cqw,#fff6 .5cqw .61cqw,transparent .7cqw 1.27cqw);
+}
+.indicator {
+  width:1.4cqw; height:1.4cqw; border-radius:50%;
+  background:radial-gradient(circle at 38% 25%,#ffdfa1,#b8411c 38%,#602919);
+  box-shadow:0 0 0 .27cqw #564f40,0 .2cqw .2cqw .33cqw #fff7;
+}
+:is(a,button):hover .apparatus:not(.laptop) .indicator {
+  background:#f87b33;
+  box-shadow:0 0 0 .27cqw #473d2e,0 0 1.5cqw .4cqw #f86f21b3;
+}
+
+/* 便携幻灯看片器，磨砂透光板和印字的金属压条。 */
+.lightbox { width:48%; aspect-ratio:48/66 }
+.lightbox .housing {
+  border-radius:2cqw;
+  background:linear-gradient(120deg,#fff3,transparent 35%,#0002),var(--grain) center/100cqw,#43574e;
+  background-blend-mode:normal,multiply,normal;
+  box-shadow:inset .35cqw .35cqw .4cqw #e6eee866,inset -.4cqw -.5cqw .6cqw #181e1bb0,
+    0 .72cqw .2cqw #222e28;
+}
+.lightbox .housing::before {
+  content:''; position:absolute; inset:1.5% 2% 10%;
+  border-radius:1.2cqw;
+  background:linear-gradient(115deg,#fffdf488,#78644220),var(--grain) center/95cqw,#e6dbc3;
+  background-blend-mode:normal,multiply,normal;
+  box-shadow:0 0 0 .25cqw #181b19,inset .2cqw .25cqw .3cqw #fff8,inset -.3cqw -.25cqw .25cqw #473a265e;
+}
+.lightbox .work-screen { inset:6.6% 9.6% 15.4%; background:#fffdf6; border-radius:.45cqw }
+.lightbox .engraving { color:#f2e6c9; text-shadow:0 .2cqw #252f29; bottom:3.1%; left:6% }
+.lightbox .vents { right:14%; bottom:3.1%; height:4%; opacity:.75 }
+.lightbox .indicator { right:6%; bottom:4.1% }
+.lightbox .housing::after {
+  content:''; position:absolute; top:1.9%; left:39%; width:22%; height:3%;
+  background:linear-gradient(#674e35,#f2ba7e 10%,#b84228 24% 65%,#843523 85%,#402313);
+  border-radius:.32cqw; box-shadow:0 .18cqw .4cqw #59433188;
+}
+.lightbox.wide { width:92%; aspect-ratio:1.48 }
+.lightbox.wide .work-screen { inset:7% 5% 16% }
+.lightbox.wide .housing::before { inset:1.5% 1.2% 10% }
+
+/* 桌面显示器，凹入式边框、扬声器格栅和短底座。 */
+.monitor { width:78%; aspect-ratio:78/65 }
+.monitor .housing { bottom:9%; z-index:1 }
+.monitor .work-screen {
+  inset:9% 7.5% 19%;
+  border-radius:2.1cqw;
+  box-shadow:0 0 0 1.05cqw #292921,0 -.42cqw .32cqw 1.22cqw #675d4e,
+    0 .6cqw .26cqw 1.28cqw #fbf5e6;
+}
+.monitor .housing::before {
+  content:''; position:absolute; inset:2.5% 2% 14%;
+  border: .18cqw solid #70634d8f; border-radius:2cqw; box-shadow:0 .18cqw .2cqw #fff8;
+}
+.monitor .foot {
+  inset:88% 13% 0;
+  background:linear-gradient(#312c26 15%,#8e8372 54%,#c4b8a4 79%,#ede3cc 80%,#c4b69e 85%,#645847);
+  border-radius:0 0 2cqw 2cqw;
+  box-shadow:0 .65cqw .5cqw #21180880;
+}
+.monitor .engraving { bottom:4.5%; left:6% }
+.monitor .vents { right:21%; bottom:4.7% }
+.monitor .indicator { right:14%; bottom:6.6% }
+.monitor .housing::after {
+  content:''; position:absolute; bottom:4.4%; right:4.8%; width:5%; aspect-ratio:1;
+  background:linear-gradient(135deg,#dfd8c9,#b8ad9a);
+  border-radius:.55cqw;
+  box-shadow:0 0 0 .3cqw #463f34, inset .3cqw .3cqw .25cqw #fff9,0 .6cqw .6cqw #30271cb8;
+}
+
+/* 拉丝银色笔记本，深色内圈、铰链和开盖凹槽。 */
+.laptop { width:80%; aspect-ratio:1.41 }
+.laptop .housing {
+  border-radius:2.4cqw 2.4cqw .6cqw .6cqw;
+  background:linear-gradient(120deg,#77756f,#ece8df 45%,#99968e),var(--grain) center/110cqw;
+  background-blend-mode:multiply;
+  box-shadow:inset 0 0 0 .28cqw #686258, inset 0 0 0 .48cqw #f9f5eb, inset 0 0 0 1.25cqw #bcb9af;
+}
+.laptop .work-screen {
+  inset:6% 3% 11%;
+  border-radius:.45cqw;
+  box-shadow:0 0 0 .75cqw #292722,0 0 0 .99cqw #79766d;
+}
+.laptop .engraving { bottom:4%; font:1.6cqw/1 monospace; left:0; width:100%; text-align:center }
+.laptop .vents { display:none }
+.laptop .indicator { top:2%; left:49.5%; width:.85cqw; height:.85cqw; background:#22211d }
+.laptop .foot {
+  width:120%; top:98%; left:-10%; height:6%;
+  background:linear-gradient(90deg,#6e6a62,#f6f3e9 2%,#b6b1a6 6%,#dfdcd2 46%,#b4b2ab 92%,#f5f2e8 98%,#6f6a62);
+  border-radius:.4cqw .4cqw 10% 10% / .4cqw .4cqw 56% 56%;
+  box-shadow:inset 0 .2cqw .16cqw #fff9,inset 0 -.65cqw .6cqw #312c2699,0 .3cqw .3cqw #403b3080;
+}
+.laptop .foot::before {
+  content:''; position:absolute; inset:0 42% 53%;
+  background:linear-gradient(#767168,#c3c1b8); border-radius:0 0 1cqw 1cqw;
+}
+
+
+/* 个人档案网站 · 酒红皮套，锁边线和黄铜搭扣。 */
+.folio {
+  width:86%;
+  aspect-ratio:1.47;
+  color:#f4d9a6;
+}
+.folio .housing {
+  border-radius:2.2cqw 3.5cqw 3.5cqw 2.2cqw;
+  background:linear-gradient(90deg,#28171455,#fff2 1.6%,transparent 4%,#24060588 5%,#ffdeb832 5.6%,transparent 7%),
+    linear-gradient(135deg,#904737,#55231e),var(--grain) 0 0/46cqw;
+  background-blend-mode:normal,multiply,normal;
+  box-shadow:inset .3cqw .4cqw .5cqw #ffdfbc66,inset -.2cqw -.4cqw .35cqw #210f09aa,
+    0 .42cqw #49221a,0 .75cqw #d4b797,0 1.15cqw #491e16;
+}
+.folio .housing::before {
+  content:''; position:absolute; inset:1.1cqw;
+  border:.18cqw dashed #f2cca581; border-radius:1.4cqw 2.5cqw 2.5cqw 1.4cqw;
+}
+.folio .work-screen {
+  inset:6.4% 6.6% 12.6% 7.5%;
+  border-radius:1.2cqw; background:var(--stock);
+  box-shadow:0 0 0 .72cqw #271f18,0 .24cqw .24cqw .95cqw #ca9167;
+}
+.folio .foot {
+  right:-4%; top:40%; width:9%; height:16%; border-radius:5cqw 1cqw 1cqw 5cqw;
+  background:radial-gradient(circle at 41% 50%,#a1794c,#fff0b9 20%,#ab7938 26%,#f6dab0 30%,#391a0d 33%,transparent 36%),
+    linear-gradient(#974735,#702919),var(--grain) 0 0/45cqw;
+  background-blend-mode:normal,multiply,normal;
+  box-shadow:inset .2cqw .23cqw .27cqw #f9cf966b,0 .48cqw .45cqw #28130aae;
+}
+.folio .engraving { left:0; width:100%; bottom:4.2%; text-align:center; text-shadow:0 -.2cqw #240f08 }
+.folio :is(.indicator,.vents) { display:none }
+
+/* 石墨灰转播监视器，橙色护角和滚花调节钮。 */
+.broadcast { width:91%; aspect-ratio:1.59; color:#f1ebd8 }
+/* 保留监视器边框比例，屏幕与 Chill FM 的 16:10 首图等宽高比。 */
+[data-slug="chill-fm"] .broadcast { width:87% }
+[data-slug="chill-fm"], .product-view[data-device="broadcast"] {
+  --fm-aspect:calc(1.6 * .814 / .91);
+}
+[data-slug="chill-fm"] .broadcast, .product-view .gallery .broadcast { aspect-ratio:var(--fm-aspect) }
+.broadcast .housing {
+  border-radius:1.15cqw;
+  background:linear-gradient(#555650,#333532 86%,#121412 86.4%,#555650 87%,#373934),var(--grain) center/64cqw;
+  background-blend-mode:multiply;
+  box-shadow:inset 0 .34cqw .35cqw #ffffff69,inset 0 -.4cqw .24cqw #10120f,0 .6cqw #1a1b19;
+}
+.broadcast .work-screen {
+  inset:4.1% 4.5% 14.5%; border-radius:.32cqw;
+  box-shadow:0 0 0 .85cqw #111310,0 .3cqw .25cqw 1.1cqw #767871;
+}
+.broadcast .housing::before, .broadcast .housing::after {
+  content:''; position:absolute; top:3%; bottom:3%; width:2.5%; border-radius:.55cqw;
+  background:linear-gradient(90deg,#76331f,#d4552c 22%,#bf4521 80%,#7f2b16);
+  box-shadow:inset 0 .35cqw .22cqw #ffbe8485,inset 0 -.5cqw .45cqw #36120b88,0 .48cqw .3cqw #0007;
+}
+.broadcast .housing::before { left:-1.1% }
+.broadcast .housing::after { right:-1.1% }
+.broadcast .engraving { left:5%; bottom:4.4%; text-shadow:0 .24cqw #171915 }
+.broadcast .indicator { left:19%; bottom:5% }
+.broadcast .vents { right:20%; width:25%; bottom:3.4%; background:repeating-linear-gradient(90deg,#181914 0 .42cqw,#fff4 .45cqw .6cqw,transparent .7cqw 1cqw) }
+.broadcast .foot { position:absolute; inset:90% 7% -3%; border-inline:7cqw solid #282923; z-index:-1; border-radius:.7cqw }
+.broadcast .vents::before,.broadcast .vents::after {
+  content:''; position:absolute; width:3.75cqw; aspect-ratio:1; border-radius:50%; top:-8%;
+  background:linear-gradient(#2a2821 0 0) 50% 0/10% 36% no-repeat,conic-gradient(#c0b9a8,#fffceb,#898275,#ebe3d3,#8f887c,#c0b9a8);
+  box-shadow:0 0 0 .36cqw #1b1c19,0 .64cqw .6cqw #151611;
+}
+.broadcast .vents::before { left:114%; transform:rotate(-32deg) }
+.broadcast .vents::after { left:141%; transform:rotate(48deg) }
+
+/* 浮沉 · 深胡桃木画框与斜切衬纸。 */
+.walnut { width:81%; aspect-ratio:1.24 }
+.walnut .housing {
+  border-radius:.35cqw;
+  background:repeating-linear-gradient(3deg,#34170524 0 .08cqw,transparent .13cqw .45cqw,#ffce8214 .56cqw .64cqw),
+    linear-gradient(110deg,#522b16,#aa7243 28%,#78431f 65%,#522b19), var(--grain) 0 0/64cqw;
+  background-blend-mode:normal,multiply,normal;
+  box-shadow:inset .32cqw .39cqw .3cqw #ffdb958c,inset -.42cqw -.5cqw .35cqw #2c170ac9,0 .62cqw #361e0e;
+}
+.walnut .housing::before {
+  content:''; position:absolute; inset:2.6cqw;
+  background:var(--grain) 0 0/82cqw,#faf2dd; background-blend-mode:multiply;
+  box-shadow:0 0 .3cqw .4cqw #472711,inset .35cqw .58cqw .96cqw #41250964;
+}
+.walnut .work-screen {
+  inset:10% 8% 12%; border-radius:0; background:#e8dfcc;
+  box-shadow:0 .28cqw #fff,0 -.26cqw #8b7c65;
+}
+.walnut .engraving {
+  left:41%; width:18%; bottom:-.1%; text-align:center; padding:.62cqw 0 .22cqw;
+  font-size:1.55cqw;
+  background:linear-gradient(115deg,#977549,#e5ca94,#c7a26c);
+  box-shadow:inset .1cqw .12cqw #fff9,0 .28cqw .28cqw #261406;
+}
+.walnut :is(.indicator,.vents) { display:none }
+
+/* 高层建筑 · 蓝灰色制图夹，金属弹簧夹压在白纸上。 */
+.drawing-board { width:54%; aspect-ratio:.81 }
+.drawing-board.wide { width:89%; aspect-ratio:1.56 }
+.drawing-board .housing {
+  background:linear-gradient(115deg,#fff2,transparent 52%),var(--grain) center/76cqw,#526878;
+  background-blend-mode:normal,multiply,normal; border-radius:1.5cqw;
+  box-shadow:inset .28cqw .35cqw .26cqw #fffa,inset -.35cqw -.3cqw .3cqw #162633aa,0 .5cqw #293b48;
+}
+.drawing-board .housing::before {
+  content:''; position:absolute; inset:3cqw; background:var(--grain) 0 0/70cqw,#fffef4;
+  box-shadow:.22cqw .26cqw #c5bfae,.38cqw .52cqw #eee7d7,.72cqw 1cqw 1cqw #1726338c;
+}
+.drawing-board .work-screen { inset:7.7cqw 5cqw 7cqw; border-radius:0; box-shadow:none; background:transparent }
+.drawing-board.wide .work-screen { inset:6.4cqw 5cqw 6cqw }
+.drawing-board .foot {
+  top:-1.7cqw; left:calc(50% - 11cqw); width:22cqw; height:7cqw;
+  border-radius:.85cqw;
+  background:linear-gradient(95deg,#fff1,#fff7,#fff1 60%,#0002),
+    linear-gradient(#443d34,#e2dacc 7%,#7f7769 18%,#37332c 30%,#ada696 35%,#e8e2d7 77%,#928b7c 88%,#534d45);
+  box-shadow:0 .35cqw .5cqw #271e1480,inset .2cqw .14cqw #fff6;
+}
+.drawing-board .foot::before {
+  content:''; position:absolute; inset:35% 12% -16%; border:.65cqw solid #b2a997;
+  border-radius:1cqw; box-shadow:0 .22cqw .3cqw #493c2aae,inset 0 .2cqw .2cqw #fff9;
+}
+.drawing-board .engraving { bottom:4.3cqw; left:5cqw; font-size:1.55cqw }
+.drawing-board :is(.indicator,.vents) { display:none }
+
+/* 毕业设计 · 黑色胶片窗，齿孔、片号与胶片边码。 */
+.film-gate {
+  width:90%; aspect-ratio:1.37; color:#eda753;
+}
+.film-gate:not(.wide) { width:43%; aspect-ratio:.64 }
+.film-gate .housing {
+  border-radius:.65cqw;
+  background:linear-gradient(118deg,#ffffff25,transparent 32%,#6e422619 74%,#fff1),var(--grain) center/68cqw,#251d18;
+  background-blend-mode:normal,multiply,normal;
+  box-shadow:inset .2cqw .28cqw .3cqw #ffffff55,inset -.18cqw -.22cqw .16cqw #100c08,0 .38cqw #150e08;
+}
+.film-gate .housing::before,.film-gate .housing::after {
+  content:''; position:absolute; left:3%; right:3%; height:2.5cqw;
+  background:radial-gradient(ellipse 34% 160% at center,#f1eadb 88%,transparent 95%) center / 4cqw 100% repeat-x;
+  filter:drop-shadow(0 -.2cqw .16cqw #0f0806);
+}
+.film-gate .housing::before { top:1.4cqw }
+.film-gate .housing::after { bottom:1.4cqw }
+.film-gate .work-screen { inset:5cqw 3cqw 7.5cqw; background:#16120f; border-radius:.45cqw; box-shadow:0 0 0 .4cqw #100b08 }
+.film-gate .engraving { left:3cqw; bottom:4.8cqw; font:600 1.85cqw/1 monospace; text-shadow:none }
+.film-gate .vents { right:3cqw; bottom:4.8cqw; height:1.7cqw; background:repeating-linear-gradient(90deg,#d48b41 0 .32cqw,transparent .32cqw .56cqw,#d48b41 .56cqw 1.2cqw,transparent 1.2cqw 1.6cqw) }
+.film-gate .indicator { display:none }
+
+/* 城市设计 · 浅色绘图台，左右标尺和黄铜滑块。 */
+.drafting-table { width:58%; aspect-ratio:.85 }
+.drafting-table.wide { width:88%; aspect-ratio:1.38 }
+.drafting-table .housing {
+  border-radius:.8cqw;
+  background:linear-gradient(110deg,#fff2,#0001),var(--grain) 0 0/80cqw,#99a69a;
+  background-blend-mode:normal,multiply,normal;
+  box-shadow:inset .3cqw .24cqw .35cqw #fffd,inset -.3cqw -.3cqw .45cqw #30433688,0 .6cqw #4d5b51;
+}
+.drafting-table .housing::before,.drafting-table .housing::after {
+  content:''; position:absolute; top:1%; height:98%; width:3cqw;
+  background:repeating-linear-gradient(#574832 0 .15cqw,transparent .15cqw 5cqw) right/80% 100% no-repeat,
+    repeating-linear-gradient(#574832 0 .11cqw,transparent .11cqw 1cqw) right/38% 100% no-repeat,
+    linear-gradient(90deg,#8f7a58,#f7dea3 9%,#c3a474 40%,#edd298);
+  box-shadow:.22cqw .2cqw .34cqw #242b2388;
+}
+.drafting-table .housing::before { left:1% }
+.drafting-table .housing::after { right:1%; transform:rotate(180deg) }
+.drafting-table .work-screen {
+  inset:3.5cqw 6cqw 5.7cqw; background:#edeadf; border-radius:0;
+  box-shadow:0 0 0 1.25cqw #f4efe0,.16cqw .4cqw .56cqw 1.25cqw #152a2285;
+}
+.drafting-table .foot {
+  position:absolute; top:23%; left:-1.1cqw; width:5.7cqw; height:7.6cqw; border-radius:.45cqw;
+  background:linear-gradient(100deg,#876543,#eac78b 36%,#b5925f);
+  box-shadow:inset .2cqw .25cqw .26cqw #fff9,0 .35cqw .6cqw #3a3228a1;
+}
+.drafting-table .foot::before {
+  content:''; position:absolute; inset:1.8cqw .85cqw; border-radius:50%;
+  background:radial-gradient(circle,#543922 13%,transparent 20%),conic-gradient(#866034,#fce6b3,#74532e,#efd199,#866034);
+  box-shadow:0 .35cqw .45cqw #4d3318bb;
+}
+.drafting-table .engraving { left:5.6cqw; bottom:1.2cqw; font-size:1.8cqw; color:#344539 }
+.drafting-table :is(.indicator,.vents) { display:none }
+:is(.drawing-board,.drafting-table,.film-gate,.walnut) .work-screen::after { content:none }
+
+/* 纸张与胶片随横竖构图调整，切换过程中保持画面居中。 */
+@media (prefers-reduced-motion:no-preference) {
+  .gallery :is(.lightbox,.drawing-board,.film-gate,.drafting-table) { transition:width .5s, aspect-ratio .5s }
+  .gallery :is(.lightbox,.drawing-board) .work-screen { transition:inset .5s }
+}

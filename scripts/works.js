@@ -122,7 +122,8 @@ function setPreview(open) {
   stopSlideTimer();
   clip.setAttribute('aria-label', previewFilm.title);
   clip.muted = !previewFilm.sound;
-  clip.src = mediaRoot + previewFilm.file;
+  const useWebm = previewFilm.webm && clip.canPlayType('video/webm; codecs="vp9, opus"');
+  clip.src = mediaRoot + (useWebm ? previewFilm.webm : previewFilm.file);
   clip.scrollIntoView({ block: 'nearest' });
   clip.play().catch(() => { /* 可通过原生控件手动播放。 */ });
 }
@@ -134,7 +135,15 @@ function updateCaption() {
     : `<span>${previewFilm.duration}</span> ${previewFilm.title}`;
 }
 clip.onended = () => setPreview(false);
-clip.onerror = () => { if (!clip.hidden) watchFilm(previewFilm); };
+clip.onerror = () => {
+  if (clip.hidden || !previewFilm) return;
+  if (previewFilm.webm && clip.src.endsWith(previewFilm.webm)) {
+    clip.src = mediaRoot + previewFilm.file;
+    clip.play().catch(() => { /* 可通过原生控件手动播放。 */ });
+    return;
+  }
+  watchFilm(previewFilm);
+};
 function togglePreview() {
   setPreview(clip.hidden);
 }
@@ -189,6 +198,10 @@ function watchFilm(film) {
       track.default = !!film.showCaptions;
       track.src = mediaRoot + film.captions;
       video.append(track);
+      // WebKit 有时会忽略动态插入字幕的 default 标记。只在初始化时启用，仍可手动关闭。
+      if (film.showCaptions) video.addEventListener('loadedmetadata', () => {
+        track.track.mode = 'showing';
+      }, { once: true });
     }
     const fallback = document.createElement('a');
     fallback.href = video.src;
@@ -243,7 +256,7 @@ function renderProject(p) {
   playSlides.title = playSlides.textContent;
   project.dataset.device = p.device;
   project.classList.toggle('product-view', !!previewFilm);
-  $('.machine-keys').hidden = !previewFilm || !['p2m-viewer', 'pulse', 'broadcast'].includes(p.device);
+  $('.machine-keys').hidden = !previewFilm || !['p2m-viewer', 'pulse', 'broadcast', 'dividend'].includes(p.device);
   clipCaption.hidden = !previewFilm;
   // 带机内短片的项目将控件放在样机下方，其他项目仍用侧栏。
   $(previewFilm ? '.project-stage' : '.project-notes').append($('.project-controls'));

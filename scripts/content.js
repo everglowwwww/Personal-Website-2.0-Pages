@@ -249,6 +249,33 @@ const workGroups = [
         ],
       },
       {
+        slug: 'dividend',
+        device: 'dividend',
+        name: '红利指数观察',
+        category: '红利指数估值工具',
+        en: 'Dividend Watch',
+        subtitle: '每日估值追踪',
+        cover: 'dividend/watch/1',
+        note: '每天更新中证红利和红利低波的估值，帮你对照历史，判断当前估值是高还是低。',
+        links: [
+          showcaseLink('https://everglowwwww.github.io/dividend-watch/'),
+          ['在线体验', 'https://rapid-kernel-5n7v.here.now/'],
+          ['GitHub', 'https://github.com/everglowwwww/dividend-watch'],
+        ],
+        films: [
+          { title: '看懂指数估值', duration: '00:20', file: 'dividend/watch/film.mp4', webm: 'dividend/watch/film.webm', inline: true, sound: true },
+          { title: '操作实录', duration: '00:46', file: 'dividend/walkthrough.mp4', captions: 'dividend/walkthrough.zh.vtt', showCaptions: true },
+        ],
+        chapters: [
+          { title: '产品概览', file: 'dividend/watch/1', width: 1920, height: 1200 },
+          { title: '查看估值', file: 'dividend/watch/2', width: 1920, height: 1200 },
+          { title: '判断依据', file: 'dividend/watch/3', width: 1920, height: 1200 },
+          { title: '历史走势', file: 'dividend/watch/4', width: 1920, height: 1200 },
+          { title: '切换区间', file: 'dividend/watch/5', width: 1920, height: 1200 },
+          { title: '自动更新', file: 'dividend/watch/6', width: 1920, height: 1200 },
+        ],
+      },
+      {
         slug: 'exhibit',
         device: 'lightbox',
         name: '生成式混合现实展陈',

@@ -1,10 +1,10 @@
-/* PulseRadar 双旋钮监视器。外壳与原产品介绍页使用相同的尺寸和材质。 */
-.apparatus.pulse {
-  position:relative; display:block; width:87cqw; aspect-ratio:87/61;
+/* 两款金融产品共用双旋钮机身。红利观察的 16:10 屏幕比 PulseRadar 的 16:9 屏幕高 5cqw。 */
+.apparatus:is(.pulse,.dividend) {
+  position:relative; display:block; width:87cqw; aspect-ratio:87/var(--monitor-height,61);
   pointer-events:none; color:#d1cdc1;
   filter:drop-shadow(.4cqw 1.3cqw .75cqw #35230b33) drop-shadow(1.1cqw 2.3cqw 2.1cqw #2f291e30);
 }
-.apparatus.pulse .housing {
+.apparatus:is(.pulse,.dividend) .housing {
   position:absolute; display:block; inset:0 0 3.3cqw;
   border-radius:3.1cqw;
   background:
@@ -15,33 +15,33 @@
   box-shadow:inset 0 0 0 .16cqw #38352f,inset .24cqw .32cqw .26cqw #ffffff6e,
     inset -.14cqw -.32cqw .32cqw #07070480,0 .58cqw .13cqw #25241f,0 .78cqw .4cqw #0007;
 }
-.apparatus.pulse .work-screen {
+.apparatus:is(.pulse,.dividend) .work-screen {
   display:block; position:absolute; inset:3.1cqw 3.5cqw auto;
-  height:45cqw; background:#090909; overflow:hidden; border-radius:1.3cqw;
+  height:var(--screen-height,45cqw); background:#090909; overflow:hidden; border-radius:1.3cqw;
   box-shadow:0 0 0 .56cqw #10100f,0 -.21cqw .28cqw .66cqw #000d,
      0 .22cqw .16cqw .77cqw #fff3,0 0 0 1.05cqw #1c1c19;
 }
-.apparatus.pulse .work-screen:after {
+.apparatus:is(.pulse,.dividend) .work-screen:after {
   content:""; position:absolute; inset:0; pointer-events:none;
   box-shadow:inset 0 .65cqw .9cqw #0006,inset .45cqw 0 .6cqw #0002;
   background:linear-gradient(125deg,#fff1,transparent 28%,transparent 79%,#fff1 80%,#fff0 87%);
 }
-.apparatus.pulse .engraving {
+.apparatus:is(.pulse,.dividend) .engraving {
   display:block; position:absolute; left:4.1cqw; bottom:3.05cqw;
   font:600 1.55cqw/1.1 ui-monospace,monospace; letter-spacing:.1em; color:#dbd9cf;
   text-shadow:0 .15cqw #111;
 }
-.apparatus.pulse .vents {
+.apparatus:is(.pulse,.dividend) .vents {
   display:block; position:absolute; width:25cqw; height:2.9cqw; left:31cqw; bottom:2.5cqw;
   background:repeating-linear-gradient(90deg,#171614 0 .37cqw,#090807 .37cqw .5cqw,#ffffff27 .55cqw .71cqw,transparent .72cqw 1.44cqw);
   border-radius:.3cqw;
 }
-.apparatus.pulse .indicator {
+.apparatus:is(.pulse,.dividend) .indicator {
   position:absolute; display:block; right:17.6cqw; bottom:3.12cqw; width:2.85cqw; height:1.52cqw; border-radius:.25cqw;
   background:linear-gradient(#fc882f 14%,#ffc076 44%,#ff730d 55%,#dc5411 100%);
   box-shadow:0 0 0 .35cqw #161310,0 .21cqw .12cqw .4cqw #fff3,0 0 2.4cqw .25cqw #ff680882;
 }
-.apparatus.pulse .housing:before,.apparatus.pulse .housing:after {
+.apparatus:is(.pulse,.dividend) .housing:before,.apparatus:is(.pulse,.dividend) .housing:after {
   content:""; position:absolute; bottom:1.75cqw; right:3.8cqw; height:4.3cqw; width:4.3cqw;
   border-radius:50%;
   background:
@@ -51,52 +51,72 @@
   box-shadow:inset 0 0 0 .13cqw #fff5,0 0 .06cqw .31cqw #181713,0 .13cqw .14cqw .5cqw #484640,.3cqw .4cqw .43cqw .27cqw #0009;
   transform:rotate(28deg);
 }
-.apparatus.pulse .housing:before { right:10.3cqw; transform:rotate(-40deg) }
-.apparatus.pulse .foot {
+.apparatus:is(.pulse,.dividend) .housing:before { right:10.3cqw; transform:rotate(-40deg) }
+.apparatus:is(.pulse,.dividend) .foot {
   display:block; position:absolute; z-index:-1; left:9%; bottom:0; width:82%; height:4cqw;
   border-radius:.5cqw .5cqw 1cqw 1cqw; background:linear-gradient(#0c0c0b 35%,#302f29 70%,#1f1e19 88%);
   box-shadow:0 .4cqw .3cqw #37291366,0 .6cqw .9cqw #2c200c4d;
 }
 
-/* 机身居中，屏幕从左侧 6.5 + 3.5 处开始，影片与图集共用 80 × 45 的开口。 */
-[data-device="pulse"] .project-machine { container-type:inline-size }
-[data-device="pulse"] .gallery { aspect-ratio:100/61 }
-[data-device="pulse"] #projectClip {
+/* 同时覆盖索引与详情，保持图片、视频和旋钮热区对齐。 */
+.apparatus.dividend, [data-device="dividend"] {
+  --screen-height:50cqw;
+  --monitor-height:66;
+}
+.apparatus.dividend .housing {
+  background-color:#533723;
+  background-blend-mode:normal,overlay,luminosity;
+}
+.apparatus.dividend .housing::before, .apparatus.dividend .housing::after {
+  filter:sepia(.88) saturate(2.4) hue-rotate(-19deg) brightness(.91);
+}
+.apparatus.dividend .engraving { color:#ffd6a6 }
+.apparatus.dividend .indicator {
+  border-radius:50%;
+  height:2.85cqw;
+  bottom:2.45cqw;
+  background:radial-gradient(circle at 42% 38%,#fff8cd,#ff9c2e 38%,#f05706 65%,#751c00);
+}
+
+/* 屏幕左缘位于机身外边距 6.5 与内边距 3.5 之和。 */
+:is([data-device="pulse"],[data-device="dividend"]) .project-machine { container-type:inline-size }
+:is([data-device="pulse"],[data-device="dividend"]) .gallery { aspect-ratio:100/var(--monitor-height,61) }
+:is([data-device="pulse"],[data-device="dividend"]) #projectClip {
   position:absolute;
   top:3.1cqw;
   left:10%;
   width:80%;
-  height:45cqw;
+  height:var(--screen-height,45cqw);
   border-radius:1.3cqw;
   background:#090909;
 }
-[data-device="pulse"] .machine-keys button {
+:is([data-device="pulse"],[data-device="dividend"]) .machine-keys button {
   position:absolute;
-  top:53.8cqw;
+  top:calc(var(--screen-height,45cqw) + 8.8cqw);
   width:6.4cqw;
   height:7cqw;
   transform:translate(-50%,-50%);
   border-radius:50%;
 }
-[data-device="pulse"] .machine-prev { left:81.05% }
-[data-device="pulse"] .machine-next { left:87.55% }
-[data-device="pulse"] .machine-run { left:74.5% }
-.project-machine:has(.machine-run:hover, #projectClip:not([hidden])) .pulse .indicator {
+:is([data-device="pulse"],[data-device="dividend"]) .machine-prev { left:81.05% }
+:is([data-device="pulse"],[data-device="dividend"]) .machine-next { left:87.55% }
+:is([data-device="pulse"],[data-device="dividend"]) .machine-run { left:74.5% }
+.project-machine:has(.machine-run:hover, #projectClip:not([hidden])) :is(.pulse,.dividend) .indicator {
   filter:brightness(1.35);
   box-shadow:0 0 0 .35cqw #161310,0 0 2.6cqw .4cqw #ff6808;
 }
 @media (prefers-reduced-motion:no-preference) {
-  .gallery .pulse .housing::before, .gallery .pulse .housing::after { transition:transform .18s ease-out }
-  .project-machine:has(.machine-prev:is(:hover,:focus-visible)) .pulse .housing::before { transform:rotate(-75deg) }
-  .project-machine:has(.machine-next:is(:hover,:focus-visible)) .pulse .housing::after { transform:rotate(63deg) }
+  .gallery :is(.pulse,.dividend) .housing::before, .gallery :is(.pulse,.dividend) .housing::after { transition:transform .18s ease-out }
+  .project-machine:has(.machine-prev:is(:hover,:focus-visible)) :is(.pulse,.dividend) .housing::before { transform:rotate(-75deg) }
+  .project-machine:has(.machine-next:is(:hover,:focus-visible)) :is(.pulse,.dividend) .housing::after { transform:rotate(63deg) }
 }
 
-/* 七段刻度在窄屏另起一行，给左右的图注和演示入口留出空间。 */
-[data-device="pulse"] .project-notes p { max-width:23em }
+/* 图集刻度在窄屏另起一行，给左右的图注和演示入口留出空间。 */
+:is([data-device="pulse"],[data-device="dividend"]) .project-notes p { max-width:23em }
 @media (max-width:1050px) {
-  [data-device="pulse"] .chapters button { width:24px }
+  :is([data-device="pulse"],[data-device="dividend"]) .chapters button { width:24px }
 }
 @media (max-width:560px), (min-width:761px) and (max-width:940px) and (orientation:landscape) {
-  [data-device="pulse"] .project-paging { margin-top:0 }
-  [data-device="pulse"] .chapters button { width:min(44px,11vw) }
+  :is([data-device="pulse"],[data-device="dividend"]) .project-paging { margin-top:0 }
+  :is([data-device="pulse"],[data-device="dividend"]) .chapters button { width:min(44px,11vw) }
 }

@@ -30,7 +30,6 @@
 
 [data-device="p2m-viewer"] .gallery { aspect-ratio:1536/1149 }
 [data-device="p2m-viewer"] .gallery .apparatus { width:100% }
-[data-device="p2m-viewer"] #playSlides { display:none }
 [data-device="p2m-viewer"] .machine-keys button {
   position:absolute;
   top:85.9%;
@@ -53,4 +52,14 @@
   border-radius:50%;
   background:#ffcf6340;
   box-shadow:0 0 16px #ff9933, inset 0 0 9px #ffdd65;
+}
+
+
+/* 七张图与播放入口在窄屏使用独立一行。 */
+@media (max-width:1050px) {
+  [data-device="p2m-viewer"] .chapters button { width:24px }
+}
+@media (max-width:560px), (min-width:761px) and (max-width:940px) and (orientation:landscape) {
+  [data-device="p2m-viewer"] .project-paging { margin-top:0 }
+  [data-device="p2m-viewer"] .chapters button { width:min(44px,11vw) }
 }

@@ -147,6 +147,7 @@ const workGroups = [
         en: 'Design Tool',
         subtitle: '边看边试，收藏网页交互',
         cover: 'collector/1',
+        slideInterval: 2500,
         note: '一个可以边看边试的网页交互素材库。把动效和代码一起收藏，下次接着用。',
         films: [
           { title: '产品宣传片', duration: '00:12', file: 'collector/motion-reel.mp4', inline: true, sound: true },
@@ -173,6 +174,7 @@ const workGroups = [
         en: 'AI Model Painting',
         subtitle: '把照片做成模型照',
         cover: 'photo2model/model/1',
+        slideInterval: 2500,
         note: '把照片里的车、人物或建筑做成模型照。没有喷笔和喷漆台，也能用 AI 试试素组、底漆、上色和旧化。',
         links: [
           showcaseLink('https://everglowwwww.github.io/Photo2model/showcase/'),
@@ -201,6 +203,7 @@ const workGroups = [
         en: 'Watchlist Monitor',
         subtitle: '工作时，帮你盯着自选股',
         cover: 'pulse/watch/1',
+        slideInterval: 2500,
         note: '一款自选股自动盯盘工具。以前工作时，我总要切回行情窗口看一眼。现在设好提醒条件，PulseRadar 就会定时检查自选股。收到提醒时，哪只股票、哪个指标越了线，一眼就能看清。',
         links: [
           showcaseLink('https://everglowwwww.github.io/Pulse-Radar/showcase/'),
@@ -228,6 +231,7 @@ const workGroups = [
         en: 'Four-Channel Radio',
         subtitle: '可以翻唱片的电台',
         cover: 'chill-fm/01-radio',
+        slideInterval: 2500,
         note: '一台可以翻唱片的四频道网络电台。转动指针，从爵士嘻哈调到 City Pop。听到喜欢的歌，翻开唱片读手记，再从音乐人档案里找到下一首。',
         links: [
           showcaseLink('https://everglowwwww.github.io/AI-FM/showcase/'),

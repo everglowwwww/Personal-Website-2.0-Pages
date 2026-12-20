@@ -283,7 +283,7 @@ playSlides.onclick = () => {
   playSlides.setAttribute('aria-pressed', 'true');
   playSlides.title = playSlides.textContent = '暂停播放';
   showSlide(currentSlide + 1);
-  slideTimer = setInterval(() => showSlide(currentSlide + 1), 3600);
+  slideTimer = setInterval(() => showSlide(currentSlide + 1), currentWork.slideInterval ?? 3600);
 };
 document.addEventListener('visibilitychange', () => { if (document.hidden) pauseSlides(); });
 let swipeStart, swiped;

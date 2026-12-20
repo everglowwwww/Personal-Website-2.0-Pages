@@ -256,6 +256,7 @@ const workGroups = [
         en: 'Dividend Watch',
         subtitle: '每日估值追踪',
         cover: 'dividend/watch/1',
+        slideInterval: 2500,
         note: '每天更新中证红利和红利低波的估值，帮你对照历史，判断当前估值是高还是低。',
         links: [
           showcaseLink('https://everglowwwww.github.io/dividend-watch/'),
